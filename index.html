@@ -1944,11 +1944,11 @@ body.nav-open { overflow: hidden; }
       </div>
       <div class="facts-item reveal reveal--fade" style="--d:1">
         <span class="facts-label">Modalidad</span>
-        <span class="facts-value">Virtual o presencial, a convenir</span>
+        <span class="facts-value">Virtual</span>
       </div>
       <div class="facts-item reveal reveal--fade" style="--d:2">
         <span class="facts-label">Duración</span>
-        <span class="facts-value">Sesiones de 60 u 90 minutos</span>
+        <span class="facts-value">Sesiones de 60 o 90 minutos</span>
       </div>
       <div class="facts-item reveal reveal--fade" style="--d:3">
         <span class="facts-label">Valor</span>
@@ -2438,10 +2438,24 @@ function initAlgebraTiles() {
       el.textContent = `-${spec.label || '1'}`;
     }
 
+    // ubicación ordenada: cada tipo de ficha tiene su propia fila (x², x, 1)
+    // y se ocupa el primer hueco libre de izquierda a derecha
     const cw = canvas.clientWidth || 300;
-    const ch = canvas.clientHeight || 320;
-    const startX = 16 + Math.random() * Math.max(10, cw - spec.w - 32);
-    const startY = 16 + Math.random() * Math.max(10, ch - spec.h - 32);
+    const LANE_Y = { x2: 14, x: 100, 1: 176 };
+    const GAP = type === '1' ? 8 : 10;
+    const cols = Math.max(1, Math.floor((cw - 28 + GAP) / (spec.w + GAP)));
+    const overlaps = (x, y) => tiles.some((t) => {
+      const tx = parseFloat(t.el.style.left), ty = parseFloat(t.el.style.top);
+      const tw = parseFloat(t.el.style.width), th = parseFloat(t.el.style.height);
+      return x < tx + tw + 2 && x + spec.w + 2 > tx && y < ty + th + 2 && y + spec.h + 2 > ty;
+    });
+    let startX = 14, startY = LANE_Y[type];
+    search: for (let r = 0; r < 12; r++) {
+      for (let c = 0; c < cols; c++) {
+        const x = 14 + c * (spec.w + GAP), y = LANE_Y[type] + r * (spec.h + GAP);
+        if (!overlaps(x, y)) { startX = x; startY = y; break search; }
+      }
+    }
     el.style.left = `${startX}px`;
     el.style.top = `${startY}px`;
 
