@@ -1,0 +1,3658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aprendizaje de Matemáticas — Clases visuales y preparación Saber 11</title>
+<meta name="description" content="Enseñanza de matemáticas basada en conceptos fundamentales, apoyada en representaciones visuales e interactivas, con clases y asesorías a la medida para las Pruebas Saber 11.">
+<meta name="theme-color" content="#ffffff">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,340;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ================================================================
+   FUNDAMENTO MATEMÁTICO — hoja de estilos editorial
+   Tipografía: Fraunces (display) + Manrope (UI/cuerpo)
+   Paleta de marca: azul #2563EB · violeta #7C3AED · verde #16A34A
+                     naranja #F97316 · rojo #EF4444
+   ================================================================ */
+
+:root {
+  --blue: #2563EB;
+  --violet: #7C3AED;
+  --green: #16A34A;
+  --orange: #F97316;
+  --red: #EF4444;
+  --teal: #0891B2;
+  --ink: #0F172A;
+  --ink-soft: #475569;
+  --hairline: #E2E8F0;
+  --paper: #FFFFFF;
+  --paper-soft: #FAFAF9;
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Manrope', sans-serif;
+
+  --wrap: 1180px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: hidden; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-feature-settings: 'tnum' 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (min-width: 900px) {
+  .wrap { padding: 0 48px; }
+}
+
+img, svg { display: block; max-width: 100%; }
+
+a { color: inherit; }
+
+section { position: relative; }
+
+/* ---------------------------------------------------------
+   Movimiento reducido: se desactivan capas y reveals
+--------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ================================================================
+   BARRA DE PROGRESO DE LECTURA
+   ================================================================ */
+.progress-rail {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: transparent;
+  z-index: 200;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--blue), var(--violet));
+  transition: width 0.05s linear;
+}
+
+/* ================================================================
+   PRECARGA
+   ================================================================ */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  transition: opacity 0.6s var(--ease), visibility 0.6s var(--ease);
+}
+.preloader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.preloader-inner {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  font-family: var(--font-display);
+}
+.preloader-word {
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.preloader-count {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+  min-width: 3.2ch;
+}
+.preloader-bar {
+  width: min(320px, 70vw);
+  height: 2px;
+  background: var(--hairline);
+}
+.preloader-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--ink);
+}
+
+/* ================================================================
+   NAV
+   ================================================================ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 150;
+  background: rgba(255, 255, 255, 0);
+  border-bottom: 1px solid transparent;
+  transition: background 0.3s var(--ease), border-color 0.3s var(--ease), backdrop-filter 0.3s var(--ease);
+}
+.site-header.is-solid {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(10px);
+  border-bottom-color: var(--hairline);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  min-width: 0;
+}
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+}
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.02rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.main-nav {
+  display: none;
+  gap: 28px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+.main-nav a { text-decoration: none; transition: color 0.2s ease; }
+.main-nav a:hover { color: var(--blue); }
+
+@media (min-width: 980px) {
+  .main-nav { display: flex; }
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-shrink: 0;
+}
+@media (max-width: 699px) {
+  .header-right > a.btn { display: none; }
+}
+
+/* ---------- botón hamburguesa (móvil) ---------- */
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px; height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: #fff;
+  cursor: pointer;
+  position: relative;
+}
+@media (min-width: 980px) {
+  .nav-toggle { display: none; }
+}
+.nav-toggle-bar,
+.nav-toggle-bar::before,
+.nav-toggle-bar::after {
+  width: 16px; height: 2px;
+  background: var(--ink);
+  border-radius: 2px;
+  transition: transform 0.3s var(--ease), opacity 0.3s var(--ease), background 0.3s var(--ease);
+}
+.nav-toggle-bar { position: relative; display: block; }
+.nav-toggle-bar::before,
+.nav-toggle-bar::after { content: ''; position: absolute; left: 0; }
+.nav-toggle-bar::before { top: -5px; }
+.nav-toggle-bar::after { top: 5px; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar { background: transparent; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar::before { transform: translateY(5px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar::after { transform: translateY(-5px) rotate(-45deg); }
+.nav-toggle-close {
+  border-color: rgba(255,255,255,0.3);
+  background: transparent;
+}
+.nav-toggle-close .nav-toggle-bar,
+.nav-toggle-close .nav-toggle-bar::before,
+.nav-toggle-close .nav-toggle-bar::after { background: #fff; }
+.nav-toggle-close .nav-toggle-bar { background: transparent; }
+.nav-toggle-close .nav-toggle-bar::before { transform: translateY(5px) rotate(45deg); }
+.nav-toggle-close .nav-toggle-bar::after { transform: translateY(-5px) rotate(-45deg); }
+
+/* ---------- overlay de navegación móvil ---------- */
+.mobile-nav {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  background: var(--ink);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-16px);
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease), visibility 0.4s;
+}
+.mobile-nav.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+@media (min-width: 980px) {
+  .mobile-nav { display: none; }
+}
+.mobile-nav-shape {
+  position: absolute;
+  top: -20%; right: -25%;
+  width: 70vw; height: 70vw;
+  max-width: 620px; max-height: 620px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, var(--violet), transparent 70%);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.mobile-nav-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 18px;
+  padding-bottom: 18px;
+  position: relative;
+  z-index: 1;
+}
+.brand-on-dark { color: #fff; }
+.mobile-nav-list {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  margin-top: 24px;
+  overflow-y: auto;
+}
+.mobile-nav-list a {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.8rem, 9vw, 2.6rem);
+  color: #fff;
+  text-decoration: none;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  transition: color 0.25s ease, padding-left 0.25s ease;
+}
+.mobile-nav-list a:hover,
+.mobile-nav-list a:focus-visible { color: var(--orange); padding-left: 10px; }
+.mobile-nav-index {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--orange);
+}
+.mobile-nav-foot {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding-top: 24px;
+  padding-bottom: 32px;
+}
+.mobile-nav-foot .btn { width: 100%; }
+body.nav-open { overflow: hidden; }
+
+.live-clock {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@media (min-width: 700px) {
+  .live-clock { display: inline-flex; }
+}
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--red);
+  animation: pulse 2.2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+.clock-sep { opacity: 0.4; }
+
+/* ---------- botones ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 15px 30px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.96rem;
+  text-decoration: none;
+  border: 2px solid var(--ink);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease), color 0.2s var(--ease);
+}
+.btn-sm { padding: 10px 20px; font-size: 0.84rem; }
+.btn-orange {
+  background: var(--orange);
+  color: #fff;
+  border-color: var(--ink);
+  box-shadow: 6px 6px 0 0 var(--ink);
+}
+.btn-orange:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 0 var(--ink); }
+.btn-orange:active { transform: translate(0, 0); box-shadow: 2px 2px 0 0 var(--ink); }
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+  box-shadow: 6px 6px 0 0 rgba(15,23,42,0.14);
+}
+.btn-ghost:hover { border-color: var(--blue); color: var(--blue); transform: translate(-3px, -3px); box-shadow: 9px 9px 0 0 rgba(37,99,235,0.22); }
+.btn-ghost:active { transform: translate(0, 0); box-shadow: 2px 2px 0 0 rgba(15,23,42,0.14); }
+
+/* ================================================================
+   TIPOGRAFÍA EDITORIAL COMPARTIDA
+   ================================================================ */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 10%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--blue) 35%, transparent);
+  border-radius: 999px;
+  padding: 6px 16px;
+  margin: 0 0 20px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  margin: 0 0 18px;
+  max-width: 18ch;
+}
+.section-lead {
+  font-size: 1.1rem;
+  color: var(--ink-soft);
+  max-width: 46ch;
+  line-height: 1.6;
+  margin: 0 0 56px;
+}
+
+/* ================================================================
+   HERO
+   ================================================================ */
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding-top: 90px;
+  padding-bottom: 90px;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: -10%;
+  background-image:
+    linear-gradient(to right, rgba(37, 99, 235, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.07) 1px, transparent 1px);
+  background-size: 46px 46px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 35%, black 30%, transparent 78%);
+          mask-image: radial-gradient(ellipse 70% 55% at 50% 35%, black 30%, transparent 78%);
+  z-index: 0;
+}
+
+.hero-shape { position: absolute; z-index: 1; pointer-events: none; }
+.hero-shape-a { width: 130px; top: 14%; left: 6%; }
+.hero-shape-b { width: 110px; top: 18%; right: 8%; }
+.hero-shape-c { width: 90px; bottom: 20%; left: 10%; }
+.hero-shape-d { width: 190px; bottom: 12%; right: 6%; }
+.hero-shape-e { width: 60px; top: 52%; left: 3%; }
+.hero-stat { width: 128px; top: 58%; right: 3%; }
+
+@media (max-width: 760px) {
+  .hero-shape-a, .hero-shape-b, .hero-shape-c, .hero-shape-d, .hero-shape-e, .hero-stat { display: none; }
+}
+
+/* --- figuras "formándose": el trazo se dibuja y se retira en bucle --- */
+.hero-shape-draw {
+  stroke-dasharray: 620;
+  stroke-dashoffset: 620;
+  animation: shapeDraw 7s ease-in-out infinite;
+}
+.hero-shape-c .hero-shape-draw { stroke-dasharray: 340; stroke-dashoffset: 340; animation-duration: 6s; }
+.hero-shape-b .shape-form,
+.hero-shape-e .shape-form {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: shapeForm 6.5s ease-in-out infinite;
+}
+.hero-shape-e .shape-form { animation-duration: 5.5s; animation-delay: 1.2s; }
+.hero-shape-d .hero-shape-flow {
+  stroke-dasharray: 14 12;
+  animation: shapeFlow 3.2s linear infinite;
+}
+@keyframes shapeDraw {
+  0%   { stroke-dashoffset: 620; opacity: 0; }
+  8%   { opacity: 1; }
+  42%  { stroke-dashoffset: 0; opacity: 1; }
+  80%  { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes shapeForm {
+  0%   { transform: scale(0.35); opacity: 0; }
+  15%  { opacity: 1; }
+  45%  { transform: scale(1); opacity: 1; }
+  80%  { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0.35); opacity: 0; }
+}
+@keyframes shapeFlow {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: -78; }
+}
+
+/* --- construcción con regla y compás: líneas y arcos guía aparecen
+   antes de que se trace la figura final, como en una construcción
+   geométrica clásica (base, arcos de compás, y luego la figura) --- */
+.construct-line {
+  fill: none;
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+  opacity: 0;
+  animation: constructGuide 7s ease-in-out infinite;
+}
+.construct-arc {
+  fill: none;
+  stroke-width: 1.4;
+  opacity: 0;
+  animation: constructArcDraw 7s ease-in-out infinite;
+}
+.construct-pt { opacity: 0; animation: constructGuide 7s ease-in-out infinite; }
+.compass-arm {
+  fill: none;
+  stroke-width: 1.4;
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 60px 60px;
+  animation: compassSweep 6s linear infinite;
+}
+.hero-shape-c .construct-arc, .hero-shape-c .construct-line,
+.hero-shape-c .construct-pt, .hero-shape-c .compass-arm { animation-duration: 6s; }
+.hero-shape-b .construct-arc, .hero-shape-b .construct-line,
+.hero-shape-b .construct-pt { animation-duration: 6.5s; }
+.hero-shape-b .hero-shape-draw { stroke-dasharray: 450; stroke-dashoffset: 450; animation-duration: 6.5s; }
+.hero-shape-e .construct-line, .hero-shape-e .construct-pt { animation-duration: 5.5s; animation-delay: 1.2s; }
+.hero-shape-e .hero-shape-draw { stroke-dasharray: 230; stroke-dashoffset: 230; animation-duration: 5.5s; animation-delay: 1.2s; }
+@keyframes constructGuide {
+  6%  { opacity: .55; }
+  30% { opacity: .55; }
+  42% { opacity: 0; }
+}
+@keyframes constructArcDraw {
+  6%  { opacity: .6; }
+  26% { stroke-dashoffset: 0; opacity: .6; }
+  38% { stroke-dashoffset: 0; opacity: .6; }
+  46% { opacity: 0; }
+}
+@keyframes compassSweep {
+  6%  { opacity: .55; }
+  40% { transform: rotate(360deg); opacity: .55; }
+  48% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .construct-line, .construct-arc, .construct-pt, .compass-arm { animation: none; opacity: 0; }
+  .hero-shape-draw, .shape-form, .hero-shape-flow { animation: none; opacity: .8; stroke-dashoffset: 0; transform: none; }
+}
+
+/* --- estadística: población de figuras que se agrupa en un diagrama de barras --- */
+.hero-stat-card {
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 14px 14px 12px;
+  box-shadow: 5px 5px 0 0 var(--ink);
+}
+.hero-stat-canvas { display: block; width: 100%; height: 64px; }
+.hero-stat-label {
+  display: block;
+  margin-top: 9px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/* --- animación 3D: cáscara esférica ↔ área lateral del cilindro --- */
+.hero-3d-canvas {
+  width: clamp(240px, 30vw, 400px);
+  height: clamp(240px, 30vw, 400px);
+  touch-action: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.hero-title {
+  margin: 0 auto;
+  max-width: 17ch;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.8rem, 9vw, 6.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.hero-title span { display: block; }
+.hero-title em {
+  position: relative;
+  font-style: italic;
+  color: var(--ink);
+  z-index: 1;
+}
+.hero-title em::after {
+  content: "";
+  position: absolute;
+  left: -0.06em;
+  right: -0.06em;
+  bottom: 0.06em;
+  height: 0.32em;
+  background: var(--blue);
+  opacity: 0.28;
+  z-index: -1;
+  transform: skew(-8deg);
+}
+
+.hero-sub {
+  margin: 30px auto 0;
+  max-width: 44ch;
+  font-size: clamp(1.02rem, 1.6vw, 1.2rem);
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.hero-actions {
+  margin-top: 42px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.scroll-cue {
+  position: relative;
+  z-index: 2;
+  margin: 56px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.scroll-cue-dot {
+  animation: scrollDot 1.8s ease-in-out infinite;
+}
+@keyframes scrollDot {
+  0% { transform: translateY(0); opacity: 1; }
+  60% { transform: translateY(10px); opacity: 0; }
+  61% { transform: translateY(0); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* ================================================================
+   MANIFIESTO
+   ================================================================ */
+.manifesto {
+  padding: 120px 0;
+  overflow: hidden;
+}
+.manifesto-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 56px;
+  flex-wrap: wrap;
+}
+.manifesto-copy { flex: 1 1 420px; }
+.manifesto-3d { flex: 0 0 auto; display: flex; justify-content: center; margin: 0 auto; }
+.manifesto-text {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 3.4vw, 2.5rem);
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+  max-width: 22ch;
+}
+.manifesto-text .line { display: block; }
+.manifesto-text em { color: var(--violet); font-style: italic; }
+
+/* ================================================================
+   PROCESO
+   ================================================================ */
+.process { padding: 140px 0 120px; }
+.process-list {
+  margin-top: 64px;
+  border-top: 1px solid var(--hairline);
+}
+.process-item {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 28px;
+  align-items: start;
+  padding: 44px 20px 44px 20px;
+  margin: 0 -20px;
+  border-bottom: 1px solid var(--hairline);
+  border-left: 3px solid transparent;
+  transition: border-color 0.3s var(--ease), background 0.3s var(--ease);
+}
+.process-item:hover { border-left-color: var(--accent, var(--blue)); background: var(--paper-soft); }
+.process-item:nth-child(1) { --accent: var(--blue); --accent-tint: rgba(37, 99, 235, 0.08); }
+.process-item:nth-child(2) { --accent: var(--violet); --accent-tint: rgba(124, 58, 237, 0.08); }
+.process-item:nth-child(3) { --accent: var(--orange); --accent-tint: rgba(249, 115, 22, 0.08); }
+@media (min-width: 700px) {
+  .process-item { grid-template-columns: 120px 1fr; }
+}
+@media (min-width: 920px) {
+  .process-item { grid-template-columns: 120px 1fr 88px; }
+}
+.process-icon {
+  display: none;
+}
+@media (min-width: 920px) {
+  .process-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--accent-tint, rgba(37, 99, 235, 0.08));
+    color: var(--accent, var(--blue));
+    justify-self: end;
+    transition: transform 0.3s var(--ease);
+  }
+  .process-item:hover .process-icon { transform: scale(1.06); }
+  .process-icon svg { width: 30px; height: 30px; }
+}
+.process-num {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  -webkit-text-stroke: 1px var(--accent, var(--ink));
+  color: transparent;
+}
+@supports not (-webkit-text-stroke: 1px black) {
+  .process-num { color: var(--accent, var(--ink)); opacity: 0.4; -webkit-text-stroke: 0; }
+}
+.process-item h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  letter-spacing: -0.01em;
+}
+.process-item p {
+  margin: 0;
+  color: var(--ink-soft);
+  max-width: 52ch;
+  line-height: 1.6;
+}
+
+/* ================================================================
+   LABORATORIO
+   ================================================================ */
+.lab { padding: 120px 0; background: var(--paper-soft); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+
+.lab-grid {
+  display: grid;
+  gap: 32px;
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+@media (min-width: 980px) {
+  .lab-grid { grid-template-columns: 0.9fr 1.4fr; }
+}
+
+.lab-tabs {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+@media (min-width: 980px) {
+  .lab-tabs { flex-direction: column; overflow: visible; }
+}
+
+.lab-tab {
+  flex-shrink: 0;
+  width: 260px;
+  text-align: left;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  padding: 18px 20px;
+  cursor: pointer;
+  transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease), background 0.15s var(--ease);
+  font-family: var(--font-body);
+  box-shadow: 4px 4px 0 0 var(--ink);
+}
+@media (min-width: 980px) {
+  .lab-tab { width: auto; }
+}
+.lab-tab:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 0 var(--ink); }
+.lab-tab.is-active { background: var(--accent-tint, #EFF4FF); border-color: var(--accent, var(--blue)); box-shadow: 4px 4px 0 0 var(--accent, var(--blue)); }
+.lab-tab p { margin: 10px 0 0; font-size: 0.88rem; color: var(--ink-soft); line-height: 1.5; }
+
+.tab-head { display: flex; align-items: center; gap: 12px; font-weight: 700; color: var(--ink); }
+.tab-dot {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 50%;
+  font-family: var(--font-display); font-weight: 600;
+  flex-shrink: 0;
+}
+.tab-dot-violet { background: rgba(124, 58, 237, 0.12); color: var(--violet); }
+.tab-dot-blue { background: rgba(37, 99, 235, 0.12); color: var(--blue); }
+.tab-dot-green { background: rgba(22, 163, 74, 0.12); color: var(--green); }
+.tab-dot-orange { background: rgba(249, 115, 22, 0.12); color: var(--orange); }
+
+.lab-panel-card {
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  padding: 28px;
+  box-shadow: 8px 8px 0 0 var(--ink);
+}
+@media (min-width: 640px) {
+  .lab-panel-card { padding: 36px; }
+}
+
+.lab-panel.hidden { display: none; }
+.lab-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.lab-panel-head h3 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 1.3rem; }
+.lab-panel-head p { margin: 6px 0 0; font-size: 0.9rem; color: var(--ink-soft); }
+
+.link-btn {
+  background: none; border: none; cursor: pointer;
+  font-family: var(--font-body); font-weight: 700; font-size: 0.86rem;
+  color: var(--violet); white-space: nowrap;
+}
+.link-btn:hover { color: #6b21a8; }
+
+.manip-grid {
+  position: relative;
+  height: 360px;
+  border-radius: 16px;
+  background-color: #FAFAF9;
+  background-image:
+    linear-gradient(to right, rgba(100,116,139,0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(100,116,139,0.14) 1px, transparent 1px);
+  background-size: 40px 40px;
+  border: 1px solid var(--hairline);
+  overflow: hidden;
+  touch-action: none;
+}
+.lab-panel-foot { margin-top: 18px; font-size: 0.92rem; color: var(--ink-soft); }
+.c-blue { color: var(--blue); } .c-violet { color: var(--violet); } .c-green { color: var(--green); } .c-orange { color: var(--orange); }
+
+.func-canvas-wrap { position: relative; }
+.func-canvas {
+  width: 100%; height: 320px;
+  display: block;
+  border-radius: 16px;
+  background: #FAFAF9;
+  border: 1px solid var(--hairline);
+  touch-action: none;
+  cursor: grab;
+}
+.func-canvas:active { cursor: grabbing; }
+.func-toolbar {
+  position: absolute;
+  top: 12px; right: 12px;
+  display: flex;
+  gap: 6px;
+  background: rgba(255,255,255,0.92);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 4px;
+  box-shadow: 0 6px 16px rgba(15,23,42,0.08);
+}
+.func-zoom-btn {
+  width: 30px; height: 30px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: none; border-radius: 7px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.05rem; font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.func-zoom-btn:hover { background: var(--blue); color: #fff; }
+.func-zoom-reset { font-size: 0.95rem; }
+.func-hint {
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+.slider-grid {
+  margin-top: 26px;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 560px) {
+  .slider-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 900px) {
+  .slider-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.slider-grid label { display: block; font-size: 0.86rem; font-weight: 600; color: var(--ink-soft); }
+.slider-grid input { width: 100%; margin-top: 10px; accent-color: var(--blue); }
+
+.map-canvas {
+  width: 100%; height: 400px;
+  border-radius: 16px;
+  background: #FAFAF9;
+  border: 1px solid var(--hairline);
+}
+.map-node { cursor: pointer; }
+.map-node circle { transition: fill-opacity 0.15s ease; }
+.map-edge { transition: stroke 0.2s ease, stroke-width 0.2s ease; }
+.map-particle { pointer-events: none; }
+
+/* ---------- Álgebra visual: fichas ---------- */
+.tile-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.tile-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 8px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: #fff;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+.tile-swatch:hover { border-color: #CBD5E1; transform: translateY(-1px); }
+.tile-swatch-box { width: 18px; height: 18px; border-radius: 4px; flex-shrink: 0; }
+.tile-x2-pos { background: var(--blue); }
+.tile-x2-neg { background: #fff; border: 2px solid var(--red); }
+.tile-x-pos { background: var(--violet); }
+.tile-x-neg { background: #fff; border: 2px solid var(--red); }
+.tile-1-pos { background: var(--green); }
+.tile-1-neg { background: #fff; border: 2px solid var(--red); }
+
+.tile-grid { height: 320px; }
+.algebra-tile {
+  position: absolute;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  color: #fff;
+  filter: drop-shadow(0 4px 6px rgba(15, 23, 42, 0.12));
+}
+.algebra-tile:active { cursor: grabbing; }
+.algebra-tile-remove {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  border: 2px solid #fff;
+  font-size: 12px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.algebra-tile.is-selected {
+  outline: 2.5px solid var(--blue);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.16), 0 4px 6px rgba(15, 23, 42, 0.12);
+}
+.tile-marquee {
+  position: absolute;
+  border: 1.5px dashed var(--blue);
+  background: rgba(37, 99, 235, 0.08);
+  pointer-events: none;
+  z-index: 20;
+}
+.tile-select-hint { margin: 10px 0 0; font-size: 0.8rem; color: var(--ink-soft); }
+
+/* ---------- Álgebra visual: representar un polinomio ---------- */
+.poly-tool { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--hairline); }
+.poly-tool-label { font-weight: 700; font-size: 0.92rem; margin: 0 0 10px; }
+.poly-input-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.poly-input {
+  flex: 1 1 220px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--hairline);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: #fff;
+}
+.poly-input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+.poly-btn {
+  padding: 11px 22px;
+  border-radius: 10px;
+  border: none;
+  background: var(--blue);
+  color: #fff;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.poly-btn:hover { transform: translateY(-1px); }
+.poly-error { margin: 10px 0 0; font-size: 0.85rem; color: var(--red); display: none; }
+.poly-error.is-visible { display: block; }
+.poly-result { margin-top: 18px; display: none; }
+.poly-result.is-visible { display: block; }
+.poly-graph {
+  width: 100%; height: 170px;
+  display: block;
+  border-radius: 14px;
+  background: #FAFAF9;
+  border: 1px solid var(--hairline);
+}
+.poly-info { margin: 12px 0 0; font-size: 0.86rem; color: var(--ink-soft); line-height: 1.7; }
+.poly-info strong { color: var(--ink); }
+.poly-note { margin: 8px 0 0; font-size: 0.8rem; color: var(--ink-soft); font-style: italic; }
+
+/* ================================================================
+   QUIÉN ENSEÑA — presentación personal breve, sin foto
+   ================================================================ */
+.intro-person { padding: 64px 0 0; }
+.intro-person-inner {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  max-width: 760px;
+  border-left: 3px solid var(--blue);
+  padding-left: 24px;
+}
+.intro-person-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.3vw, 1.55rem);
+  line-height: 1.55;
+  color: var(--ink);
+  margin: 0;
+}
+.intro-person-text strong { color: var(--blue); }
+
+/* ================================================================
+   TRAYECTORIA
+   ================================================================ */
+.trajectory { padding: 72px 0 140px; overflow: hidden; }
+.trajectory-bg {
+  position: absolute;
+  top: 50%; right: -4%;
+  transform: translateY(-50%);
+  font-family: var(--font-display);
+  font-size: clamp(16rem, 30vw, 26rem);
+  color: var(--violet);
+  opacity: 0.045;
+  line-height: 1;
+  z-index: 0;
+}
+.trajectory .wrap { position: relative; z-index: 1; }
+
+.traj-list { margin-top: 56px; border-top: 1px solid var(--hairline); }
+.traj-row {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  row-gap: 6px;
+  align-items: center;
+  padding: 26px 20px;
+  margin: 0 -20px;
+  border-bottom: 1px solid var(--hairline);
+  border-left: 3px solid transparent;
+  transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
+}
+.traj-row:hover { border-left-color: var(--blue); background: var(--paper-soft); }
+@media (min-width: 760px) {
+  .traj-row { grid-template-columns: 44px 1.4fr 1.6fr auto; column-gap: 24px; }
+}
+.traj-index {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+.traj-role {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  grid-column: 2 / -1;
+}
+@media (min-width: 760px) {
+  .traj-role { grid-column: auto; }
+}
+.traj-org {
+  color: var(--ink-soft);
+  font-size: 0.96rem;
+  grid-column: 2 / -1;
+}
+@media (min-width: 760px) {
+  .traj-org { grid-column: auto; }
+}
+.traj-tag {
+  justify-self: start;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+  grid-column: 2 / -1;
+}
+@media (min-width: 760px) {
+  .traj-tag { grid-column: auto; justify-self: end; }
+}
+.traj-tag-blue { background: rgba(37,99,235,0.1); color: var(--blue); }
+.traj-tag-violet { background: rgba(124,58,237,0.1); color: var(--violet); }
+.traj-tag-green { background: rgba(22,163,74,0.1); color: var(--green); }
+.traj-tag-orange { background: rgba(249,115,22,0.1); color: var(--orange); }
+.traj-tag-red { background: rgba(239,68,68,0.1); color: var(--red); }
+.traj-tag-teal { background: rgba(8,145,178,0.1); color: var(--teal); }
+
+/* ================================================================
+   DATOS RÁPIDOS — antes de Contacto
+   ================================================================ */
+.facts { padding: 90px 0 0; }
+.facts-grid {
+  display: grid;
+  gap: 1px;
+  background: var(--hairline);
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  overflow: hidden;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 720px) {
+  .facts-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.facts-item { background: #fff; padding: 24px 22px; display: flex; flex-direction: column; gap: 6px; }
+.facts-label { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--blue); }
+.facts-value { font-size: 0.98rem; color: var(--ink); line-height: 1.4; }
+
+/* ================================================================
+   CONTACTO
+   ================================================================ */
+.contact { padding: 90px 0 70px; }
+.contact-inner { max-width: 720px; }
+.contact-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  margin: 0 0 18px;
+  letter-spacing: -0.02em;
+}
+.contact-sub { color: var(--ink-soft); font-size: 1.05rem; max-width: 48ch; margin: 0 0 44px; line-height: 1.6; }
+
+.contact-form { display: flex; flex-direction: column; gap: 20px; }
+.form-row { display: grid; gap: 20px; grid-template-columns: 1fr; }
+@media (min-width: 640px) {
+  .form-row { grid-template-columns: 1fr 1fr; }
+}
+.contact-form label { display: block; font-size: 0.88rem; font-weight: 600; color: var(--ink-soft); }
+.contact-form input,
+.contact-form select {
+  margin-top: 8px;
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 1px solid #CBD5E1;
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  color: var(--ink);
+  background: #fff;
+}
+.contact-form input:focus,
+.contact-form select:focus {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+  border-color: var(--blue);
+}
+.contact-form .btn { align-self: flex-start; margin-top: 6px; }
+.form-note { font-size: 0.8rem; color: #94A3B8; margin: 0; }
+.contact-cta { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.contact-cta .btn { padding: 18px 38px; font-size: 1.02rem; }
+
+/* ================================================================
+   FUNCIONES EN MOVIMIENTO — banda ambiental animada
+   ================================================================ */
+.motion {
+  min-height: 240px;
+  padding: 48px 0;
+  overflow: hidden;
+  background: var(--ink);
+  display: flex;
+  align-items: center;
+}
+.motion-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.motion-inner { position: relative; z-index: 1; text-align: center; width: 100%; }
+.motion .eyebrow { color: #93C5FD; background: rgba(147,197,253,0.12); border-color: rgba(147,197,253,0.35); }
+.motion-text {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  color: #fff;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* ================================================================
+   ANIMACIONES Y VIDEOS
+   ================================================================ */
+.videos { padding: 120px 0; }
+.video-grid {
+  margin-top: 48px;
+  display: grid;
+  gap: 32px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 760px) {
+  .video-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.video-card {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  background: #fff;
+  box-shadow: 10px 10px 0 0 var(--accent, var(--blue));
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+.video-card:hover { transform: translate(-4px, -4px); box-shadow: 14px 14px 0 0 var(--accent, var(--blue)); }
+.video-card:nth-child(2) { --accent: var(--violet); }
+.video-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0F172A;
+  overflow: hidden;
+}
+.video-media video { width: 100%; height: 100%; display: block; background: #000; object-fit: cover; }
+.video-tag {
+  position: absolute; bottom: 16px; left: 16px; z-index: 2;
+  font-family: var(--font-body);
+  font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em;
+  background: #fff; color: var(--ink);
+  padding: 5px 10px; border-radius: 999px;
+  pointer-events: none;
+}
+.video-mute-btn {
+  position: absolute; bottom: 16px; right: 16px; z-index: 2;
+  width: 38px; height: 38px; border-radius: 50%; border: 0; cursor: pointer;
+  background: rgba(15, 23, 42, 0.65); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.video-mute-btn:hover { background: rgba(15, 23, 42, 0.85); transform: scale(1.06); }
+.video-mute-btn svg { width: 18px; height: 18px; }
+.video-mute-btn .icon-unmuted { display: none; }
+.video-mute-btn.is-unmuted .icon-muted { display: none; }
+.video-mute-btn.is-unmuted .icon-unmuted { display: block; }
+.video-caption { padding: 20px 24px 24px; }
+.video-caption h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.2rem;
+}
+.video-caption p { margin: 0; color: var(--ink-soft); font-size: 0.96rem; line-height: 1.55; }
+
+/* ================================================================
+   COMPETENCIAS
+   ================================================================ */
+.competencias { padding: 120px 0; background: var(--paper-soft); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+.comp-grid {
+  margin-top: 48px;
+  display: grid;
+  gap: 28px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 760px) {
+  .comp-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.comp-card {
+  padding: 32px 26px;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  box-shadow: 6px 6px 0 0 var(--ink);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.comp-card:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 0 var(--accent, var(--ink)); }
+.comp-icon { width: 72px; height: 72px; margin-bottom: 20px; }
+.comp-icon svg { width: 100%; height: 100%; overflow: visible; }
+.comp-card h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.2rem;
+}
+.comp-card p { margin: 0; color: var(--ink-soft); font-size: 0.96rem; line-height: 1.55; }
+
+/* interpretación: trazo que se dibuja y puntos que aparecen en secuencia */
+.comp-icon-draw {
+  stroke-dasharray: 110;
+  stroke-dashoffset: 110;
+  animation: compDraw 4s ease-in-out infinite;
+}
+.comp-icon-dot {
+  opacity: 0;
+  animation: compDot 4s ease-in-out infinite;
+  animation-delay: var(--dot-delay, 0s);
+}
+@keyframes compDraw {
+  0%   { stroke-dashoffset: 110; }
+  55%  { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 0; }
+}
+@keyframes compDot {
+  0%, 100% { opacity: 0; transform: scale(0.6); }
+  15%, 85% { opacity: 1; transform: scale(1); }
+}
+
+/* formulación y ejecución: pasos que se activan en secuencia */
+.comp-icon-step {
+  opacity: 0.25;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: compStep 2.4s ease-in-out infinite;
+  animation-delay: var(--step-delay, 0s);
+}
+@keyframes compStep {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  40% { opacity: 1; transform: scale(1.15); }
+  70% { opacity: 1; transform: scale(1); }
+}
+
+/* argumentación: burbuja que se dibuja y check que confirma */
+.comp-icon-check {
+  stroke-dasharray: 46;
+  stroke-dashoffset: 46;
+  animation: compCheck 3.6s ease-in-out infinite;
+}
+@keyframes compCheck {
+  0%, 45%  { stroke-dashoffset: 46; }
+  70%, 100% { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .comp-icon-draw, .comp-icon-check { animation: none; stroke-dashoffset: 0; }
+  .comp-icon-dot { animation: none; opacity: 1; transform: none; }
+  .comp-icon-step { animation: none; opacity: 1; transform: none; }
+}
+
+/* ================================================================
+   FOOTER
+   ================================================================ */
+.site-footer { border-top: 1px solid var(--hairline); padding: 32px 0; }
+.footer-inner {
+  display: flex; flex-wrap: wrap; gap: 16px 28px;
+  align-items: center; justify-content: space-between;
+  font-size: 0.86rem; color: var(--ink-soft);
+}
+.live-clock-footer { display: inline-flex; }
+.footer-email a { text-decoration: none; font-weight: 600; color: var(--ink); }
+.footer-email a:hover { color: var(--blue); }
+.footer-copy { margin: 0; }
+
+/* ================================================================
+   MOTOR DE REVELADO (scroll reveal) — variantes deliberadas por sección
+   ================================================================ */
+/* Solo se ocultan si JS está activo (progressive enhancement);
+   sin JS, o si algo falla, el contenido es visible desde el inicio. */
+.js .reveal {
+  opacity: 0;
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease), filter 0.9s var(--ease);
+  transition-delay: calc(var(--d, 0) * 100ms);
+}
+.js .reveal--fade { transform: translateY(22px) scale(0.98); }
+.js .reveal--lines { transform: translateY(30px); filter: blur(8px); }
+.js .reveal--up { transform: translateY(56px) scale(0.97); }
+.js .reveal--left { transform: translateX(-44px) rotate(-1deg); }
+.js .reveal--right { transform: translateX(44px) rotate(1deg); }
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+/* ================================================================
+   CAPAS CON PARALLAX
+   ================================================================ */
+.parallax-layer {
+  will-change: transform;
+}
+
+</style>
+<script>document.documentElement.classList.add('js');</script>
+<noscript><style>#preloader{display:none !important;}</style></noscript>
+</head>
+<body>
+
+<!-- ============ BARRA DE PROGRESO DE LECTURA ============ -->
+<div class="progress-rail" aria-hidden="true"><div id="progressFill" class="progress-fill"></div></div>
+
+<!-- ============ PRECARGA ============ -->
+<div id="preloader" class="preloader" aria-hidden="true">
+  <div class="preloader-inner">
+    <span class="preloader-word">Aprendizaje</span>
+    <span id="preloaderCount" class="preloader-count">0%</span>
+  </div>
+  <div class="preloader-bar"><div id="preloaderBar" class="preloader-bar-fill"></div></div>
+</div>
+
+<!-- ============ NAV ============ -->
+<header id="siteHeader" class="site-header">
+  <div class="wrap header-inner">
+    <a href="#inicio" class="brand">
+      <span class="brand-mark">A</span>
+      <span class="brand-name">Aprendizaje&nbsp;de&nbsp;Matemáticas</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="#laboratorio">Laboratorio</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#videos">Videos</a>
+      <a href="#trayectoria">Trayectoria</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <div class="header-right">
+      <a href="#contacto" class="btn btn-orange btn-sm">Solicitar clase o asesoría</a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileNav">
+        <span class="nav-toggle-bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav" aria-hidden="true">
+  <div class="mobile-nav-shape" aria-hidden="true"></div>
+  <div class="wrap mobile-nav-top">
+    <a href="#inicio" class="brand brand-on-dark">
+      <span class="brand-mark">A</span>
+      <span class="brand-name">Aprendizaje&nbsp;de&nbsp;Matemáticas</span>
+    </a>
+    <button type="button" class="nav-toggle nav-toggle-close" id="navClose" aria-label="Cerrar menú">
+      <span class="nav-toggle-bar"></span>
+    </button>
+  </div>
+  <nav class="mobile-nav-list wrap" aria-label="Navegación móvil">
+    <a href="#laboratorio"><span class="mobile-nav-index">01</span>Laboratorio</a>
+    <a href="#proceso"><span class="mobile-nav-index">02</span>Proceso</a>
+    <a href="#videos"><span class="mobile-nav-index">03</span>Videos</a>
+    <a href="#trayectoria"><span class="mobile-nav-index">04</span>Trayectoria</a>
+    <a href="#contacto"><span class="mobile-nav-index">05</span>Contacto</a>
+  </nav>
+  <div class="wrap mobile-nav-foot">
+    <a href="#contacto" class="btn btn-orange">Solicitar clase o asesoría</a>
+  </div>
+</div>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section id="inicio" class="hero">
+  <div class="hero-grid parallax-layer" data-speed="0.06" aria-hidden="true"></div>
+
+  <svg class="hero-shape hero-shape-a parallax-layer" data-speed="0.18" viewBox="0 0 140 140" aria-hidden="true">
+    <line class="construct-line" x1="10" y1="10" x2="130" y2="10" stroke="#2563EB"/>
+    <line class="construct-line" x1="10" y1="10" x2="10" y2="130" stroke="#2563EB"/>
+    <path class="construct-arc" d="M28,10 A18,18 0 0,1 10,28" stroke="#2563EB" stroke-dasharray="30" stroke-dashoffset="30"/>
+    <circle class="construct-pt" cx="10" cy="10" r="2.4" fill="#2563EB"/>
+    <rect class="hero-shape-draw" x="10" y="10" width="120" height="120" rx="14" fill="none" stroke="#2563EB" stroke-width="2"/>
+  </svg>
+  <svg class="hero-shape hero-shape-b parallax-layer" data-speed="0.32" viewBox="0 0 160 140" aria-hidden="true">
+    <line class="construct-line" x1="8" y1="132" x2="152" y2="132" stroke="#7C3AED"/>
+    <path class="construct-arc" d="M8,132 A143,143 0 0,1 80,8" stroke="#7C3AED" stroke-dasharray="150" stroke-dashoffset="150"/>
+    <path class="construct-arc" d="M152,132 A143,143 0 0,0 80,8" stroke="#7C3AED" stroke-dasharray="150" stroke-dashoffset="150"/>
+    <circle class="construct-pt" cx="8" cy="132" r="2.4" fill="#7C3AED"/>
+    <circle class="construct-pt" cx="152" cy="132" r="2.4" fill="#7C3AED"/>
+    <polygon class="hero-shape-draw" points="80,8 152,132 8,132" fill="none" stroke="#7C3AED" stroke-width="2"/>
+    <g class="shape-form"><polygon points="80,8 152,132 8,132" fill="#7C3AED" opacity=".85"/></g>
+  </svg>
+  <svg class="hero-shape hero-shape-c parallax-layer" data-speed="0.12" viewBox="0 0 120 120" aria-hidden="true">
+    <line class="compass-arm" x1="60" y1="60" x2="60" y2="8" stroke="#16A34A"/>
+    <circle class="construct-pt" cx="60" cy="60" r="2.4" fill="#16A34A"/>
+    <circle class="hero-shape-draw" cx="60" cy="60" r="52" fill="none" stroke="#16A34A" stroke-width="2.5"/>
+  </svg>
+  <svg class="hero-shape hero-shape-d parallax-layer" data-speed="0.24" viewBox="0 0 220 90" aria-hidden="true">
+    <path class="hero-shape-flow" d="M4,70 C 40,10 70,110 106,60 C 142,10 172,110 216,50" fill="none" stroke="#F97316" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  </svg>
+  <svg class="hero-shape hero-shape-e parallax-layer" data-speed="0.4" viewBox="0 0 90 90" aria-hidden="true">
+    <line class="construct-line" x1="45" y1="4" x2="45" y2="86" stroke="#EF4444"/>
+    <line class="construct-line" x1="8" y1="45" x2="82" y2="45" stroke="#EF4444"/>
+    <circle class="construct-pt" cx="45" cy="45" r="2" fill="#EF4444"/>
+    <polygon class="hero-shape-draw" points="45,4 82,45 45,86 8,45" fill="none" stroke="#EF4444" stroke-width="2"/>
+    <g class="shape-form"><polygon points="45,4 82,45 45,86 8,45" fill="#EF4444" opacity=".8"/></g>
+  </svg>
+
+  <div class="hero-shape hero-stat parallax-layer" data-speed="0.22" aria-hidden="true">
+    <div class="hero-stat-card">
+      <canvas id="statCanvas" class="hero-stat-canvas" aria-label="Animación: población de figuras que se agrupa en un diagrama de barras"></canvas>
+      <span class="hero-stat-label">Saber 11</span>
+    </div>
+  </div>
+
+  <div class="wrap hero-inner">
+    <p class="eyebrow reveal reveal--fade">Clases visuales · preparación saber 11</p>
+    <h1 class="hero-title">
+      <span class="reveal reveal--lines" style="--d:0">Las matemáticas,</span>
+      <span class="reveal reveal--lines" style="--d:1">comprendidas</span>
+      <span class="reveal reveal--lines" style="--d:2">desde su <em>fundamento</em>.</span>
+    </h1>
+    <p class="hero-sub reveal reveal--fade" style="--d:3">
+      Un método que combina álgebra visual, geometría dinámica y
+      rutas conceptuales con el rigor de una preparación estructurada
+      por competencias.
+    </p>
+    <div class="hero-actions reveal reveal--fade" style="--d:4">
+      <a href="#contacto" class="btn btn-orange">Solicitar clase o asesoría</a>
+      <a href="#laboratorio" class="btn btn-ghost">Ver el laboratorio visual</a>
+    </div>
+  </div>
+
+  <button type="button" class="scroll-cue" id="scrollCue" aria-label="Desplázate hacia abajo">
+    <span>Desliza para explorar</span>
+    <svg viewBox="0 0 16 26" width="16" height="26" aria-hidden="true">
+      <rect x="1" y="1" width="14" height="24" rx="7" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <circle class="scroll-cue-dot" cx="8" cy="8" r="2.4" fill="currentColor"/>
+    </svg>
+  </button>
+</section>
+
+<!-- ============ MANIFIESTO ============ -->
+<section class="manifesto">
+  <div class="wrap manifesto-inner">
+    <div class="manifesto-copy">
+      <p class="eyebrow reveal reveal--fade">El porqué</p>
+      <p class="manifesto-text">
+        <span class="line reveal reveal--lines" style="--d:0">Enseño matemáticas empezando por el concepto,</span>
+        <span class="line reveal reveal--lines" style="--d:1">no por la fórmula memorizada. Cada idea se construye,</span>
+        <span class="line reveal reveal--lines" style="--d:2">se mueve y se comprueba antes de escribirse en el</span>
+        <span class="line reveal reveal--lines" style="--d:3">cuaderno — para que el estudiante entienda</span>
+        <span class="line reveal reveal--lines" style="--d:4"><em>por qué</em> funciona, no solo cómo aplicarlo.</span>
+      </p>
+    </div>
+    <div class="manifesto-3d reveal reveal--fade" style="--d:5">
+      <canvas id="archimedesCanvas" class="hero-3d-canvas" aria-label="Animación 3D: cáscara esférica transformándose en el área lateral de un cilindro y regresando a la esfera"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FUNCIONES EN MOVIMIENTO ============ -->
+<section class="motion" aria-hidden="false">
+  <canvas id="motionCanvas" class="motion-canvas" aria-hidden="true"></canvas>
+  <div class="wrap motion-inner">
+    <p class="eyebrow reveal reveal--fade">En movimiento</p>
+    <p class="motion-text reveal reveal--lines">Cada función tiene un pulso propio —<br>obsérvalo antes de calcularlo.</p>
+  </div>
+</section>
+
+<!-- ============ ANIMACIONES Y VIDEOS ============ -->
+<section id="videos" class="videos">
+  <div class="wrap">
+    <p class="eyebrow reveal reveal--fade">En video</p>
+    <h2 class="section-title reveal reveal--fade">Algunas ideas se entienden mejor en movimiento</h2>
+
+    <div class="video-grid">
+      <div class="video-card reveal reveal--up">
+        <div class="video-media">
+          <span class="video-tag">03:00 aprox.</span>
+          <video class="auto-video" data-src="assets/video/volumen-piramide.mp4" muted loop playsinline aria-label="Animación: volumen de la pirámide"></video>
+          <button type="button" class="video-mute-btn" aria-pressed="false" aria-label="Activar sonido">
+            <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none"/>
+              <line x1="16" y1="9" x2="22" y2="15"/>
+              <line x1="22" y1="9" x2="16" y2="15"/>
+            </svg>
+            <svg class="icon-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none"/>
+              <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+              <path d="M18 6a9 9 0 0 1 0 12"/>
+            </svg>
+          </button>
+        </div>
+        <div class="video-caption">
+          <h3>Volumen de la pirámide</h3>
+          <p>Cómo tres pirámides idénticas arman un prisma — y por qué el volumen de la pirámide es un tercio del volumen del prisma.</p>
+        </div>
+      </div>
+
+      <div class="video-card reveal reveal--up" style="--d:1">
+        <div class="video-media">
+          <span class="video-tag">en video</span>
+          <video class="auto-video" data-src="assets/video/derivada.mp4" muted loop playsinline aria-label="Animación: la derivada paso a paso"></video>
+          <button type="button" class="video-mute-btn" aria-pressed="false" aria-label="Activar sonido">
+            <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none"/>
+              <line x1="16" y1="9" x2="22" y2="15"/>
+              <line x1="22" y1="9" x2="16" y2="15"/>
+            </svg>
+            <svg class="icon-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none"/>
+              <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+              <path d="M18 6a9 9 0 0 1 0 12"/>
+            </svg>
+          </button>
+        </div>
+        <div class="video-caption">
+          <h3>La derivada, paso a paso</h3>
+          <p>De la pendiente de una recta secante a la tangente en un punto — la idea geométrica detrás de la derivada, animada.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPETENCIAS ============ -->
+<section id="competencias" class="competencias">
+  <div class="wrap">
+    <p class="eyebrow reveal reveal--fade">Tres competencias</p>
+    <h2 class="section-title reveal reveal--fade">Las tres competencias del Saber 11</h2>
+
+    <div class="comp-grid">
+      <article class="comp-card reveal reveal--up" style="--accent: var(--blue);">
+        <div class="comp-icon" aria-hidden="true">
+          <svg viewBox="0 0 72 72">
+            <polyline class="comp-icon-draw" points="8,54 24,34 38,44 64,14" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle class="comp-icon-dot" cx="8" cy="54" r="4" fill="var(--blue)" style="--dot-delay:0s"/>
+            <circle class="comp-icon-dot" cx="24" cy="34" r="4" fill="var(--blue)" style="--dot-delay:.5s"/>
+            <circle class="comp-icon-dot" cx="38" cy="44" r="4" fill="var(--blue)" style="--dot-delay:1s"/>
+            <circle class="comp-icon-dot" cx="64" cy="14" r="4" fill="var(--blue)" style="--dot-delay:1.5s"/>
+          </svg>
+        </div>
+        <h3>Interpretación y representación</h3>
+        <p>Leer datos, gráficas y símbolos, y traducirlos de una forma a otra sin perder su significado.</p>
+      </article>
+
+      <article class="comp-card reveal reveal--up" style="--d:1; --accent: var(--violet);">
+        <div class="comp-icon" aria-hidden="true">
+          <svg viewBox="0 0 72 72">
+            <line x1="10" y1="36" x2="62" y2="36" stroke="#E2E8F0" stroke-width="3"/>
+            <circle class="comp-icon-step" cx="12" cy="36" r="7" fill="var(--violet)" style="--step-delay:0s"/>
+            <circle class="comp-icon-step" cx="36" cy="36" r="7" fill="var(--violet)" style="--step-delay:.4s"/>
+            <circle class="comp-icon-step" cx="60" cy="36" r="7" fill="var(--violet)" style="--step-delay:.8s"/>
+          </svg>
+        </div>
+        <h3>Formulación y ejecución</h3>
+        <p>Diseñar una estrategia de solución y llevarla a cabo con los procedimientos correctos.</p>
+      </article>
+
+      <article class="comp-card reveal reveal--up" style="--d:2; --accent: var(--green);">
+        <div class="comp-icon" aria-hidden="true">
+          <svg viewBox="0 0 72 72">
+            <path class="comp-icon-draw" d="M10,14 h44 a6,6 0 0 1 6,6 v22 a6,6 0 0 1 -6,6 h-26 l-12,12 v-12 h-6 a6,6 0 0 1 -6,-6 v-22 a6,6 0 0 1 6,-6 Z" fill="none" stroke="var(--green)" stroke-width="3" stroke-linejoin="round"/>
+            <path class="comp-icon-check" d="M22,32 l9,9 l19,-19" fill="none" stroke="var(--green)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Argumentación</h3>
+        <p>Justificar por qué una solución es válida y comunicar el razonamiento con claridad.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESO ============ -->
+<section id="proceso" class="process">
+  <div class="wrap">
+    <p class="eyebrow reveal reveal--fade">Mi proceso</p>
+    <h2 class="section-title reveal reveal--fade">No enseñamos para el examen.<br>Preparamos para entender.</h2>
+
+    <div class="process-list">
+      <article class="process-item reveal reveal--left" style="--d:0">
+        <span class="process-num">01</span>
+        <div>
+          <h3>Ubicamos el punto de partida</h3>
+          <p>Una primera prueba corta ubica el punto de partida real del
+            estudiante, sin suposiciones y con retroalimentación directa
+            en la misma sesión.</p>
+        </div>
+        <div class="process-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="24" cy="24" r="18"/>
+            <circle cx="24" cy="24" r="10"/>
+            <circle cx="24" cy="24" r="2.6" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+      </article>
+
+      <article class="process-item reveal reveal--left" style="--d:1">
+        <span class="process-num">02</span>
+        <div>
+          <h3>Enseño con fundamento visual</h3>
+          <p>Álgebra visual, geometría dinámica y rutas conceptuales
+            construyen la comprensión antes de formalizarla — el mismo
+            espíritu de Polypad y GeoGebra.</p>
+        </div>
+        <div class="process-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+            <rect x="6" y="22" width="16" height="16" rx="2"/>
+            <polygon points="34,6 44,24 24,24"/>
+            <circle cx="34" cy="34" r="9"/>
+          </svg>
+        </div>
+      </article>
+
+      <article class="process-item reveal reveal--left" style="--d:2">
+        <span class="process-num">03</span>
+        <div>
+          <h3>Preparo con rigor Icfes</h3>
+          <p>Pruebas estandarizadas por competencias, con retroalimentación
+            clara sobre los aciertos y un plan de acción personalizado.</p>
+        </div>
+        <div class="process-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 40 V27"/>
+            <path d="M20 40 V15"/>
+            <path d="M32 40 V22"/>
+            <path d="M41 10 L33.5 19 L29 14.5"/>
+          </svg>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LABORATORIO VISUAL INTERACTIVO ============ -->
+<section id="laboratorio" class="lab">
+  <div class="wrap">
+    <p class="eyebrow reveal reveal--fade">Metodología</p>
+    <h2 class="section-title reveal reveal--fade">Un laboratorio para construir, mover y comprobar cada concepto</h2>
+    <p class="section-lead reveal reveal--fade">
+      Antes de memorizar una fórmula, la exploramos con álgebra visual,
+      geometría dinámica y mapas conceptuales.
+    </p>
+
+    <div class="lab-grid">
+      <div class="lab-tabs reveal reveal--left" role="tablist" aria-label="Pilares del laboratorio visual">
+        <button type="button" data-tab="mapas" role="tab" aria-selected="true" class="lab-tab is-active" style="--accent: var(--orange); --accent-tint: rgba(249, 115, 22, 0.08);">
+          <span class="tab-head"><span class="tab-dot tab-dot-orange">1</span><span>Rutas conceptuales</span></span>
+          <p>Explora cómo se conecta cada tema con los demás dentro del plan de estudio.</p>
+        </button>
+        <button type="button" data-tab="geometria" role="tab" aria-selected="false" class="lab-tab" style="--accent: var(--green); --accent-tint: rgba(22, 163, 74, 0.08);">
+          <span class="tab-head"><span class="tab-dot tab-dot-green">2</span><span>Geometría dinámica</span></span>
+          <p>Ajusta amplitud, frecuencia y corrimientos de una función seno en tiempo real.</p>
+        </button>
+        <button type="button" data-tab="algebra" role="tab" aria-selected="false" class="lab-tab" style="--accent: var(--blue); --accent-tint: rgba(37, 99, 235, 0.08);">
+          <span class="tab-head"><span class="tab-dot tab-dot-blue">3</span><span>Álgebra visual</span></span>
+          <p>Combina fichas de x², x y 1 para representar expresiones algebraicas — al estilo de los algebra tiles de Polypad.</p>
+        </button>
+      </div>
+
+      <div class="lab-panel-wrap reveal reveal--right">
+        <div class="lab-panel-card">
+
+          <div id="panel-algebra" class="lab-panel hidden">
+            <div class="lab-panel-head">
+              <div>
+                <h3>Fichas de álgebra</h3>
+                <p>Toca una ficha de la paleta para añadirla a la mesa, arrástrala para acomodarla, y toca la × para quitarla. Intenta representar (x + 2)(x + 1) usando 1 ficha x², 3 fichas x y 2 fichas 1.</p>
+              </div>
+              <button type="button" id="clearTiles" class="link-btn">Vaciar mesa</button>
+            </div>
+
+            <div class="tile-palette" role="group" aria-label="Paleta de fichas">
+              <button type="button" class="tile-swatch" data-type="x2" data-sign="1"><span class="tile-swatch-box tile-x2-pos"></span>+x²</button>
+              <button type="button" class="tile-swatch" data-type="x2" data-sign="-1"><span class="tile-swatch-box tile-x2-neg"></span>−x²</button>
+              <button type="button" class="tile-swatch" data-type="x" data-sign="1"><span class="tile-swatch-box tile-x-pos"></span>+x</button>
+              <button type="button" class="tile-swatch" data-type="x" data-sign="-1"><span class="tile-swatch-box tile-x-neg"></span>−x</button>
+              <button type="button" class="tile-swatch" data-type="1" data-sign="1"><span class="tile-swatch-box tile-1-pos"></span>+1</button>
+              <button type="button" class="tile-swatch" data-type="1" data-sign="-1"><span class="tile-swatch-box tile-1-neg"></span>−1</button>
+            </div>
+
+            <div id="tileCanvas" class="manip-grid tile-grid"></div>
+            <p class="lab-panel-foot">Expresión actual: <strong id="tileExpression">0</strong></p>
+            <p class="tile-select-hint">Arrastra sobre la mesa para seleccionar varias fichas a la vez (o usa Shift/Ctrl + clic) y muévelas juntas.</p>
+
+            <div class="poly-tool">
+              <p class="poly-tool-label">Representar un polinomio (grado máximo 2)</p>
+              <div class="poly-input-row">
+                <input type="text" id="polyInput" class="poly-input" placeholder="Ej: 2x² + 3x − 1" inputmode="text" autocomplete="off">
+                <button type="button" id="polyRepresent" class="poly-btn">Representar</button>
+              </div>
+              <p class="poly-error" id="polyError"></p>
+              <div class="poly-result" id="polyResult">
+                <canvas id="polyGraph" class="poly-graph" aria-label="Gráfica del polinomio"></canvas>
+                <p class="poly-info" id="polyInfo"></p>
+                <p class="poly-note" id="polyNote"></p>
+              </div>
+            </div>
+          </div>
+
+          <div id="panel-geometria" class="lab-panel hidden">
+            <div class="lab-panel-head">
+              <h3>f(x) = <span class="c-blue" id="coefA">2</span>·sen(<span class="c-violet" id="coefB">1</span>(x − <span class="c-green" id="coefC">0</span>)) + <span class="c-orange" id="coefD">0</span></h3>
+            </div>
+            <div class="func-canvas-wrap">
+              <canvas id="functionPlot" class="func-canvas"></canvas>
+              <div class="func-toolbar" role="group" aria-label="Zoom del plano">
+                <button type="button" id="zoomOut" class="func-zoom-btn" aria-label="Alejar">−</button>
+                <button type="button" id="zoomReset" class="func-zoom-btn func-zoom-reset" aria-label="Restablecer vista">⟲</button>
+                <button type="button" id="zoomIn" class="func-zoom-btn" aria-label="Acercar">+</button>
+              </div>
+              <p class="func-hint">Arrastra para mover el plano · rueda o pellizca para hacer zoom</p>
+            </div>
+            <div class="slider-grid">
+              <label><span>A — amplitud</span><input type="range" min="0.5" max="4" step="0.5" value="2" id="sliderA"></label>
+              <label><span>B — frecuencia</span><input type="range" min="0.5" max="3" step="0.25" value="1" id="sliderB"></label>
+              <label><span>C — corrimiento horizontal</span><input type="range" min="-6" max="6" step="0.5" value="0" id="sliderC"></label>
+              <label><span>D — corrimiento vertical</span><input type="range" min="-4" max="4" step="0.5" value="0" id="sliderD"></label>
+            </div>
+            <p class="lab-panel-foot" id="functionReadout"></p>
+          </div>
+
+          <div id="panel-mapas" class="lab-panel">
+            <div class="lab-panel-head">
+              <h3>Mapa de las matemáticas</h3>
+              <p>Selecciona un área para ver sus temas clave y cómo se conecta con las demás.</p>
+            </div>
+            <svg id="mindMap" viewBox="0 0 640 420" class="map-canvas"></svg>
+            <p class="lab-panel-foot" id="mindMapReadout">Toca cualquier área para comenzar.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUIÉN ENSEÑA ============ -->
+<section class="intro-person">
+  <div class="wrap">
+    <div class="intro-person-inner reveal reveal--fade">
+      <p class="intro-person-text">
+        Soy <strong>Luis Alejandro</strong>, matemático y docente desde 2014.
+        He enseñado en el aula, he liderado áreas de matemáticas y he
+        dirigido colegios; hoy acompaño a estudiantes que quieren entender,
+        no solo aprobar.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRAYECTORIA ============ -->
+<section id="trayectoria" class="trajectory">
+  <div class="trajectory-bg parallax-layer" data-speed="0.08" aria-hidden="true">τ</div>
+  <div class="wrap">
+    <p class="eyebrow reveal reveal--fade">Trayectoria</p>
+    <h2 class="section-title reveal reveal--fade">Formación desde dentro del aula y desde la dirección académica</h2>
+
+    <div class="traj-list">
+      <div class="traj-row reveal reveal--fade" style="--d:0">
+        <span class="traj-index">01</span>
+        <span class="traj-role">Docente y Coordinador de Pre-ICFES</span>
+        <span class="traj-org">Gimnasio Bilingüe Campestre Marie Curie · 2026–actualidad</span>
+        <span class="traj-tag traj-tag-blue">Preparación Saber 11</span>
+      </div>
+      <div class="traj-row reveal reveal--fade" style="--d:1">
+        <span class="traj-index">02</span>
+        <span class="traj-role">Rector</span>
+        <span class="traj-org">Liceo Campo David · 2025–2026</span>
+        <span class="traj-tag traj-tag-violet">Dirección institucional</span>
+      </div>
+      <div class="traj-row reveal reveal--fade" style="--d:2">
+        <span class="traj-index">03</span>
+        <span class="traj-role">Coordinador Académico General</span>
+        <span class="traj-org">Liceo Campo David · 2024–2025</span>
+        <span class="traj-tag traj-tag-green">Coordinación pedagógica</span>
+      </div>
+      <div class="traj-row reveal reveal--fade" style="--d:3">
+        <span class="traj-index">04</span>
+        <span class="traj-role">Jefe de Área de Matemáticas</span>
+        <span class="traj-org">Liceo Campo David · 2022–2024</span>
+        <span class="traj-tag traj-tag-orange">Liderazgo curricular</span>
+      </div>
+      <div class="traj-row reveal reveal--fade" style="--d:4">
+        <span class="traj-index">05</span>
+        <span class="traj-role">Docente de Matemáticas · Bachillerato</span>
+        <span class="traj-org">Liceo Campo David · 2021–2026</span>
+        <span class="traj-tag traj-tag-red">Aula y acompañamiento</span>
+      </div>
+      <div class="traj-row reveal reveal--fade" style="--d:5">
+        <span class="traj-index">06</span>
+        <span class="traj-role">Coordinador y Jefe del Área de Matemáticas</span>
+        <span class="traj-org">Gimnasio Campestre Marie Curie · 2014–2020</span>
+        <span class="traj-tag traj-tag-teal">Aula, Pre-ICFES y liderazgo curricular</span>
+      </div>
+      <div class="traj-row reveal reveal--fade" style="--d:6">
+        <span class="traj-index">07</span>
+        <span class="traj-role">Validador de Preguntas Tipo ICFES</span>
+        <span class="traj-org">Corpoeducación · 2019</span>
+        <span class="traj-tag traj-tag-blue">Diseño de evaluación</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DATOS RÁPIDOS ============ -->
+<section class="facts">
+  <div class="wrap">
+    <div class="facts-grid">
+      <div class="facts-item reveal reveal--fade" style="--d:0">
+        <span class="facts-label">Grados</span>
+        <span class="facts-value">Bachillerato, con énfasis en Saber 11</span>
+      </div>
+      <div class="facts-item reveal reveal--fade" style="--d:1">
+        <span class="facts-label">Modalidad</span>
+        <span class="facts-value">Virtual o presencial, a convenir</span>
+      </div>
+      <div class="facts-item reveal reveal--fade" style="--d:2">
+        <span class="facts-label">Duración</span>
+        <span class="facts-value">Sesiones de 60 u 90 minutos</span>
+      </div>
+      <div class="facts-item reveal reveal--fade" style="--d:3">
+        <span class="facts-label">Valor</span>
+        <span class="facts-value">Según el plan y la frecuencia</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section id="contacto" class="contact">
+  <div class="wrap contact-inner">
+    <p class="eyebrow reveal reveal--fade">Contacto</p>
+    <h2 class="contact-title reveal reveal--lines">¿Empezamos?</h2>
+    <p class="contact-sub reveal reveal--fade">
+      Cuéntame el grado y el objetivo del estudiante — te respondo
+      con los siguientes pasos.
+    </p>
+
+    <div class="contact-cta reveal reveal--fade">
+      <a href="https://forms.gle/o9JJSgPXJm7tK6156" target="_blank" rel="noopener" class="btn btn-orange">Solicitar clase o Asesoría</a>
+      <p class="form-note">Toma menos de 2 minutos.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="live-clock live-clock-footer">
+      <span class="live-dot"></span>
+      <span id="clockCityFooter">Bogotá D.C.</span>
+      <span class="clock-sep">·</span>
+      <span id="clockTimeFooter">00:00:00</span>
+    </div>
+    <p class="footer-email"><a href="mailto:aprendizajematematicas2718@gmail.com">aprendizajematematicas2718@gmail.com</a></p>
+    <p class="footer-copy">© <span id="year"></span> Aprendizaje de Matemáticas.</p>
+  </div>
+</footer>
+
+<script>
+// ================================================================
+// Aprendizaje de Matemáticas — landing editorial
+// Preloader · reloj en vivo · progreso de lectura · capas parallax
+// · scroll reveal · contadores animados · laboratorio interactivo
+// ================================================================
+
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Red de seguridad: si algo falla a mitad de la inicialización, el
+  // contenido (marcado invisible por CSS solo cuando JS está activo)
+  // nunca debe quedar oculto de forma permanente.
+  try {
+    initPreloader();
+    initHeaderState();
+    initProgressBar();
+    initClock();
+    initReveals();
+    initParallax();
+    initTabs();
+    initAlgebraTiles();
+    initFunctionPlot();
+    initMindMap();
+    initScrollCue();
+    initMotionCanvas();
+    initArchimedesDemo();
+    initStatDemo();
+    initVideoCards();
+    initMobileNav();
+    document.getElementById('year').textContent = new Date().getFullYear();
+  } catch (err) {
+    console.error('Aprendizaje de Matemáticas — fallo de inicialización:', err);
+    document.getElementById('preloader')?.classList.add('is-hidden');
+    document.body.style.overflow = '';
+    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+  }
+});
+
+/* ---------------------------------------------------------
+   Precarga: cuenta de 0 a 100% y desvanece
+--------------------------------------------------------- */
+function initPreloader() {
+  const el = document.getElementById('preloader');
+  const count = document.getElementById('preloaderCount');
+  const bar = document.getElementById('preloaderBar');
+  if (!el) return;
+
+  if (prefersReducedMotion) {
+    el.classList.add('is-hidden');
+    document.body.style.overflow = '';
+    return;
+  }
+
+  document.body.style.overflow = 'hidden';
+  const duration = 1100;
+  const start = performance.now();
+
+  function tick(now) {
+    const elapsed = now - start;
+    const progress = Math.min(1, elapsed / duration);
+    const pct = Math.round(progress * 100);
+    count.textContent = `${pct}%`;
+    bar.style.width = `${pct}%`;
+    if (progress < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      setTimeout(() => {
+        el.classList.add('is-hidden');
+        document.body.style.overflow = '';
+      }, 180);
+    }
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ---------------------------------------------------------
+   Nav: fondo sólido tras hacer scroll
+--------------------------------------------------------- */
+function initHeaderState() {
+  const header = document.getElementById('siteHeader');
+  if (!header) return;
+  const onScroll = () => {
+    header.classList.toggle('is-solid', window.scrollY > 12);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
+
+/* ---------------------------------------------------------
+   Barra de progreso de lectura
+--------------------------------------------------------- */
+function initProgressBar() {
+  const fill = document.getElementById('progressFill');
+  if (!fill) return;
+  const onScroll = () => {
+    const doc = document.documentElement;
+    const scrollTop = doc.scrollTop || document.body.scrollTop;
+    const height = doc.scrollHeight - doc.clientHeight;
+    const pct = height > 0 ? (scrollTop / height) * 100 : 0;
+    fill.style.width = `${pct}%`;
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+}
+
+/* ---------------------------------------------------------
+   Reloj en vivo — Bogotá
+--------------------------------------------------------- */
+function initClock() {
+  const timeEls = [document.getElementById('clockTime'), document.getElementById('clockTimeFooter')].filter(Boolean);
+  if (!timeEls.length) return;
+
+  const formatter = new Intl.DateTimeFormat('es-CO', {
+    hour: '2-digit', minute: '2-digit', second: '2-digit',
+    hour12: false, timeZone: 'America/Bogota',
+  });
+
+  function tick() {
+    const formatted = formatter.format(new Date());
+    timeEls.forEach((el) => { el.textContent = formatted; });
+  }
+  tick();
+  setInterval(tick, 1000);
+}
+
+/* ---------------------------------------------------------
+   Scroll reveal — variantes por sección (fade / lines / up / left / right)
+--------------------------------------------------------- */
+function initReveals() {
+  const items = document.querySelectorAll('.reveal');
+  if (!items.length) return;
+
+  if (prefersReducedMotion) {
+    items.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+
+  items.forEach((el) => observer.observe(el));
+}
+
+/* ---------------------------------------------------------
+   Capas con parallax — profundidad ligada al centro de cada sección
+--------------------------------------------------------- */
+function initParallax() {
+  const layers = Array.from(document.querySelectorAll('.parallax-layer'));
+  if (!layers.length || prefersReducedMotion) return;
+
+  let ticking = false;
+
+  function update() {
+    const viewportCenter = window.innerHeight / 2;
+    layers.forEach((el) => {
+      const speed = parseFloat(el.dataset.speed || '0.1');
+      const rect = el.getBoundingClientRect();
+      const elementCenter = rect.top + rect.height / 2;
+      const delta = (viewportCenter - elementCenter) * speed;
+      el.style.transform = `translate3d(0, ${delta.toFixed(1)}px, 0)`;
+    });
+    ticking = false;
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      requestAnimationFrame(update);
+      ticking = true;
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+}
+
+/* ---------------------------------------------------------
+   Indicador "desliza para explorar": baja a la sección siguiente
+--------------------------------------------------------- */
+function initScrollCue() {
+  const cue = document.getElementById('scrollCue');
+  if (!cue) return;
+  cue.addEventListener('click', () => {
+    const next = document.querySelector('.manifesto');
+    if (next) next.scrollIntoView({ behavior: 'smooth' });
+  });
+}
+
+/* ---------------------------------------------------------
+   Laboratorio — pestañas
+--------------------------------------------------------- */
+function initTabs() {
+  const tabs = document.querySelectorAll('.lab-tab');
+  const panels = {
+    algebra: document.getElementById('panel-algebra'),
+    geometria: document.getElementById('panel-geometria'),
+    mapas: document.getElementById('panel-mapas'),
+  };
+  if (!tabs.length) return;
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach((t) => {
+        t.classList.remove('is-active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      tab.classList.add('is-active');
+      tab.setAttribute('aria-selected', 'true');
+
+      Object.values(panels).forEach((p) => p.classList.add('hidden'));
+      panels[tab.dataset.tab].classList.remove('hidden');
+      // los canvas del panel recién mostrado tenían clientWidth 0
+      // mientras estaban en display:none — recalculan su tamaño ahora.
+      window.dispatchEvent(new Event('resize'));
+    });
+  });
+}
+
+/* ---------------------------------------------------------
+   Laboratorio — fichas de álgebra (algebra tiles, al estilo Polypad)
+--------------------------------------------------------- */
+function initAlgebraTiles() {
+  const canvas = document.getElementById('tileCanvas');
+  const expressionOut = document.getElementById('tileExpression');
+  const clearBtn = document.getElementById('clearTiles');
+  const swatches = document.querySelectorAll('.tile-swatch');
+  if (!canvas) return;
+
+  const TILE_SPECS = {
+    x2: { w: 64, h: 64, posColor: '#2563EB', label: 'x²' },
+    x: { w: 64, h: 22, posColor: '#7C3AED', label: 'x' },
+    1: { w: 22, h: 22, posColor: '#16A34A', label: '1' },
+  };
+
+  let tiles = [];
+  let counter = 0;
+
+  // ------------------------------------------------------------
+  // selección múltiple: Shift/Ctrl + clic añade o quita una ficha
+  // de la selección; arrastrar sobre la mesa vacía dibuja un
+  // rectángulo (marquee) que selecciona todas las fichas que toca;
+  // arrastrar cualquier ficha seleccionada mueve a todo el grupo junto
+  // ------------------------------------------------------------
+  const selected = new Set();
+  let dragMode = null; // 'tiles' | 'marquee'
+  let dragStartClient = { x: 0, y: 0 };
+  let dragOrigins = new Map();
+  let marqueeEl = null;
+  let marqueeOrigin = { x: 0, y: 0 };
+  let marqueeAdditive = false;
+
+  function findTile(id) { return tiles.find((t) => t.id === id); }
+
+  function clearSelection() {
+    selected.forEach((id) => { const t = findTile(id); if (t) t.el.classList.remove('is-selected'); });
+    selected.clear();
+  }
+  function selectTile(id, additive) {
+    if (!additive) clearSelection();
+    selected.add(id);
+    const t = findTile(id);
+    if (t) t.el.classList.add('is-selected');
+  }
+  function toggleTile(id) {
+    if (selected.has(id)) {
+      selected.delete(id);
+      const t = findTile(id);
+      if (t) t.el.classList.remove('is-selected');
+    } else {
+      selectTile(id, true);
+    }
+  }
+
+  function startTileDrag(id, clientX, clientY, additive) {
+    if (additive) {
+      toggleTile(id);
+    } else if (!selected.has(id)) {
+      selectTile(id, false);
+    }
+    if (!selected.has(id)) { dragMode = null; return; } // se desmarcó con Shift/Ctrl
+    dragMode = 'tiles';
+    dragStartClient = { x: clientX, y: clientY };
+    dragOrigins = new Map();
+    selected.forEach((selId) => {
+      const t = findTile(selId);
+      if (!t) return;
+      dragOrigins.set(selId, { left: parseFloat(t.el.style.left) || 0, top: parseFloat(t.el.style.top) || 0 });
+      t.el.style.zIndex = 10;
+    });
+  }
+  function moveTileDrag(clientX, clientY) {
+    if (dragMode !== 'tiles') return;
+    const dx = clientX - dragStartClient.x;
+    const dy = clientY - dragStartClient.y;
+    dragOrigins.forEach((origin, id) => {
+      const t = findTile(id);
+      if (!t) return;
+      let x = origin.left + dx;
+      let y = origin.top + dy;
+      x = Math.max(-16, Math.min(canvas.clientWidth - 16, x));
+      y = Math.max(-16, Math.min(canvas.clientHeight - 16, y));
+      t.el.style.left = `${x}px`;
+      t.el.style.top = `${y}px`;
+    });
+  }
+  function endTileDrag() {
+    if (dragMode === 'tiles') {
+      selected.forEach((id) => { const t = findTile(id); if (t) t.el.style.zIndex = 2; });
+    }
+    dragMode = null;
+  }
+
+  function startMarquee(clientX, clientY, additive) {
+    dragMode = 'marquee';
+    marqueeAdditive = additive;
+    const boundsRect = canvas.getBoundingClientRect();
+    marqueeOrigin = { x: clientX - boundsRect.left, y: clientY - boundsRect.top };
+    marqueeEl = document.createElement('div');
+    marqueeEl.className = 'tile-marquee';
+    marqueeEl.style.left = `${marqueeOrigin.x}px`;
+    marqueeEl.style.top = `${marqueeOrigin.y}px`;
+    marqueeEl.style.width = '0px';
+    marqueeEl.style.height = '0px';
+    canvas.appendChild(marqueeEl);
+  }
+  function moveMarquee(clientX, clientY) {
+    if (dragMode !== 'marquee' || !marqueeEl) return;
+    const boundsRect = canvas.getBoundingClientRect();
+    const curX = clientX - boundsRect.left;
+    const curY = clientY - boundsRect.top;
+    const x = Math.min(curX, marqueeOrigin.x);
+    const y = Math.min(curY, marqueeOrigin.y);
+    const w = Math.abs(curX - marqueeOrigin.x);
+    const h = Math.abs(curY - marqueeOrigin.y);
+    marqueeEl.style.left = `${x}px`;
+    marqueeEl.style.top = `${y}px`;
+    marqueeEl.style.width = `${w}px`;
+    marqueeEl.style.height = `${h}px`;
+  }
+  function endMarquee() {
+    if (dragMode !== 'marquee' || !marqueeEl) { dragMode = null; return; }
+    const mRect = {
+      left: parseFloat(marqueeEl.style.left), top: parseFloat(marqueeEl.style.top),
+      width: parseFloat(marqueeEl.style.width), height: parseFloat(marqueeEl.style.height),
+    };
+    const moved = mRect.width > 3 || mRect.height > 3;
+    if (moved) {
+      if (!marqueeAdditive) clearSelection();
+      tiles.forEach((t) => {
+        const tx = parseFloat(t.el.style.left) || 0;
+        const ty = parseFloat(t.el.style.top) || 0;
+        const tw = t.el.offsetWidth, th = t.el.offsetHeight;
+        const intersects = tx < mRect.left + mRect.width && tx + tw > mRect.left &&
+                            ty < mRect.top + mRect.height && ty + th > mRect.top;
+        if (intersects) selectTile(t.id, true);
+      });
+    } else if (!marqueeAdditive) {
+      clearSelection();
+    }
+    marqueeEl.remove();
+    marqueeEl = null;
+    dragMode = null;
+  }
+
+  canvas.addEventListener('mousedown', (e) => {
+    if (e.target !== canvas) return;
+    startMarquee(e.clientX, e.clientY, e.shiftKey || e.ctrlKey || e.metaKey);
+  });
+  canvas.addEventListener('touchstart', (e) => {
+    if (e.target !== canvas) return;
+    const t = e.touches[0];
+    startMarquee(t.clientX, t.clientY, false);
+  }, { passive: true });
+
+  window.addEventListener('mousemove', (e) => {
+    if (dragMode === 'tiles') moveTileDrag(e.clientX, e.clientY);
+    else if (dragMode === 'marquee') moveMarquee(e.clientX, e.clientY);
+  });
+  window.addEventListener('mouseup', () => {
+    if (dragMode === 'tiles') endTileDrag();
+    else if (dragMode === 'marquee') endMarquee();
+  });
+  window.addEventListener('touchmove', (e) => {
+    const t = e.touches[0];
+    if (!t) return;
+    if (dragMode === 'tiles') moveTileDrag(t.clientX, t.clientY);
+    else if (dragMode === 'marquee') moveMarquee(t.clientX, t.clientY);
+  }, { passive: true });
+  window.addEventListener('touchend', () => {
+    if (dragMode === 'tiles') endTileDrag();
+    else if (dragMode === 'marquee') endMarquee();
+  });
+
+  function updateExpression() {
+    const counts = { x2: 0, x: 0, 1: 0 };
+    tiles.forEach((t) => { counts[t.type] += t.sign; });
+
+    const parts = [];
+    if (counts.x2 !== 0) parts.push(formatTerm(counts.x2, 'x²'));
+    if (counts.x !== 0) parts.push(formatTerm(counts.x, 'x'));
+    if (counts[1] !== 0) parts.push(formatTerm(counts[1], ''));
+
+    if (!parts.length) { expressionOut.textContent = '0'; return; }
+
+    let text = parts[0];
+    for (let i = 1; i < parts.length; i++) {
+      text += parts[i].startsWith('-') ? ` − ${parts[i].slice(1)}` : ` + ${parts[i]}`;
+    }
+    expressionOut.textContent = text;
+  }
+
+  function formatTerm(value, unit) {
+    const abs = Math.abs(value);
+    const sign = value < 0 ? '-' : '';
+    if (!unit) return `${sign}${abs}`;
+    if (abs === 1) return `${sign}${unit}`;
+    return `${sign}${abs}${unit}`;
+  }
+
+  function addTile(type, sign) {
+    const spec = TILE_SPECS[type];
+    const id = `tile-${counter++}`;
+    const el = document.createElement('div');
+    el.className = 'algebra-tile';
+    el.dataset.id = id;
+    el.style.width = `${spec.w}px`;
+    el.style.height = `${spec.h}px`;
+    el.style.fontSize = spec.h <= 22 ? '11px' : '15px';
+
+    if (sign > 0) {
+      el.style.background = spec.posColor;
+      el.textContent = spec.label;
+    } else {
+      el.style.background = '#fff';
+      el.style.border = `2px solid #EF4444`;
+      el.style.color = '#EF4444';
+      el.textContent = `-${spec.label || '1'}`;
+    }
+
+    const cw = canvas.clientWidth || 300;
+    const ch = canvas.clientHeight || 320;
+    const startX = 16 + Math.random() * Math.max(10, cw - spec.w - 32);
+    const startY = 16 + Math.random() * Math.max(10, ch - spec.h - 32);
+    el.style.left = `${startX}px`;
+    el.style.top = `${startY}px`;
+
+    const removeBtn = document.createElement('span');
+    removeBtn.className = 'algebra-tile-remove';
+    removeBtn.textContent = '×';
+    removeBtn.setAttribute('role', 'button');
+    removeBtn.setAttribute('aria-label', 'Quitar ficha');
+    removeBtn.addEventListener('mousedown', (e) => e.stopPropagation());
+    removeBtn.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
+    removeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      selected.delete(id);
+      tiles = tiles.filter((t) => t.id !== id);
+      el.remove();
+      updateExpression();
+    });
+    el.appendChild(removeBtn);
+
+    el.addEventListener('mousedown', (e) => {
+      e.stopPropagation();
+      startTileDrag(id, e.clientX, e.clientY, e.shiftKey || e.ctrlKey || e.metaKey);
+    });
+    el.addEventListener('touchstart', (e) => {
+      e.stopPropagation();
+      const t = e.touches[0];
+      startTileDrag(id, t.clientX, t.clientY, false);
+    }, { passive: true });
+
+    canvas.appendChild(el);
+    tiles.push({ id, type, sign, el });
+    updateExpression();
+  }
+
+  swatches.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      addTile(btn.dataset.type, parseInt(btn.dataset.sign, 10));
+    });
+  });
+
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      tiles.forEach((t) => t.el.remove());
+      tiles = [];
+      clearSelection();
+      updateExpression();
+    });
+  }
+
+  // fichas iniciales de ejemplo: x² + 3x + 2 = (x + 2)(x + 1)
+  addTile('x2', 1);
+  addTile('x', 1);
+  addTile('x', 1);
+  addTile('x', 1);
+  addTile('1', 1);
+  addTile('1', 1);
+
+  // ------------------------------------------------------------
+  // representar un polinomio escrito a mano (grado máximo 2):
+  // se grafica, se calculan vértice/raíces/discriminante y, si los
+  // coeficientes son enteros pequeños, se reconstruye con fichas
+  // ------------------------------------------------------------
+  const polyInputEl = document.getElementById('polyInput');
+  const polyBtn = document.getElementById('polyRepresent');
+  const polyErrorEl = document.getElementById('polyError');
+  const polyResultEl = document.getElementById('polyResult');
+  const polyCanvas = document.getElementById('polyGraph');
+  const polyCtx = polyCanvas ? polyCanvas.getContext('2d') : null;
+  const polyInfoEl = document.getElementById('polyInfo');
+  const polyNoteEl = document.getElementById('polyNote');
+
+  function parseCoef(str) {
+    if (str === '' || str === '+') return 1;
+    if (str === '-') return -1;
+    return parseFloat(str);
+  }
+
+  function parsePolynomial(raw) {
+    let s = (raw || '').trim();
+    if (!s) return { error: 'Escribe un polinomio, por ejemplo 2x² + 3x − 1.' };
+    s = s.toLowerCase().replace(/\s+/g, '').replace(/²/g, '^2').replace(/−/g, '-').replace(/·/g, '');
+    const badExp = s.match(/\^(\d+)/g);
+    if (badExp && badExp.some((m) => m !== '^2')) {
+      return { error: 'Solo se admite hasta grado 2 (términos con x²).' };
+    }
+    if (!/^[+-]?[0-9x^.]+([+-][0-9x^.]+)*$/.test(s)) {
+      return { error: 'No se pudo interpretar el polinomio. Usa el formato ax² + bx + c.' };
+    }
+    const terms = s.match(/[+-]?[^+-]+/g) || [];
+    let a = 0, b = 0, c = 0;
+    for (const term of terms) {
+      if (term.includes('x^2')) {
+        a += parseCoef(term.replace('x^2', ''));
+      } else if (term.includes('x')) {
+        b += parseCoef(term.replace('x', ''));
+      } else {
+        const n = parseFloat(term);
+        if (Number.isNaN(n)) return { error: 'No se pudo interpretar el polinomio. Usa el formato ax² + bx + c.' };
+        c += n;
+      }
+    }
+    return { a, b, c };
+  }
+
+  function fmtNum(n) {
+    const r = Math.round(n * 100) / 100;
+    return Number.isInteger(r) ? String(r) : r.toFixed(2);
+  }
+
+  function buildPolyInfo(a, b, c) {
+    const parts = [];
+    if (a !== 0) parts.push(formatTerm(a, 'x²'));
+    if (b !== 0) parts.push(formatTerm(b, 'x'));
+    if (c !== 0 || (a === 0 && b === 0)) parts.push(formatTerm(c, ''));
+    let expr = parts.length ? parts[0] : '0';
+    for (let i = 1; i < parts.length; i++) {
+      expr += parts[i].startsWith('-') ? ` − ${parts[i].slice(1)}` : ` + ${parts[i]}`;
+    }
+
+    let info = `<strong>f(x) = ${expr}</strong><br>`;
+    if (a !== 0) {
+      const hV = -b / (2 * a), kV = c - (b * b) / (4 * a);
+      const disc = b * b - 4 * a * c;
+      info += `Vértice: (${fmtNum(hV)}, ${fmtNum(kV)}) · Eje de simetría: x = ${fmtNum(hV)}<br>`;
+      info += `Discriminante: Δ = ${fmtNum(disc)} `;
+      if (disc > 0) {
+        const sq = Math.sqrt(disc);
+        info += `(dos raíces reales) · Raíces: x₁ = ${fmtNum((-b - sq) / (2 * a))}, x₂ = ${fmtNum((-b + sq) / (2 * a))}`;
+      } else if (disc === 0) {
+        info += `(una raíz doble) · Raíz: x = ${fmtNum(hV)}`;
+      } else {
+        info += `(sin raíces reales)`;
+      }
+    } else if (b !== 0) {
+      info += `Función lineal · Pendiente: ${fmtNum(b)} · Raíz: x = ${fmtNum(-c / b)} · Intersecto y: (0, ${fmtNum(c)})`;
+    } else {
+      info += `Función constante · ${c === 0 ? 'toda x es raíz' : 'sin raíces'}`;
+    }
+    return info;
+  }
+
+  function drawPolyGraph(a, b, c) {
+    if (!polyCtx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = polyCanvas.clientWidth, h = polyCanvas.clientHeight;
+    if (!w || !h) return;
+    polyCanvas.width = w * dpr;
+    polyCanvas.height = h * dpr;
+    polyCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    polyCtx.clearRect(0, 0, w, h);
+
+    let xMin, xMax, hV = 0, kV = 0, roots = [];
+    if (a !== 0) {
+      hV = -b / (2 * a);
+      kV = c - (b * b) / (4 * a);
+      xMin = hV - 5; xMax = hV + 5;
+      const disc = b * b - 4 * a * c;
+      if (disc >= 0) {
+        const sq = Math.sqrt(disc);
+        roots = [(-b - sq) / (2 * a), (-b + sq) / (2 * a)];
+        xMin = Math.min(xMin, Math.min(...roots) - 1);
+        xMax = Math.max(xMax, Math.max(...roots) + 1);
+      }
+    } else if (b !== 0) {
+      xMin = -5; xMax = 5;
+      roots = [-c / b];
+    } else {
+      xMin = -5; xMax = 5;
+    }
+
+    const f = (x) => a * x * x + b * x + c;
+    let yMin = Infinity, yMax = -Infinity;
+    const SAMPLES = 80;
+    for (let i = 0; i <= SAMPLES; i++) {
+      const x = xMin + ((xMax - xMin) * i) / SAMPLES;
+      const y = f(x);
+      yMin = Math.min(yMin, y);
+      yMax = Math.max(yMax, y);
+    }
+    if (a === 0 && b === 0) { yMin = c - 5; yMax = c + 5; }
+    if (yMin === yMax) { yMin -= 5; yMax += 5; }
+    const yPad = (yMax - yMin) * 0.12;
+    yMin -= yPad; yMax += yPad;
+
+    const toPx = (x, y) => [((x - xMin) / (xMax - xMin)) * w, h - ((y - yMin) / (yMax - yMin)) * h];
+
+    polyCtx.strokeStyle = 'rgba(100,116,139,0.35)';
+    polyCtx.lineWidth = 1;
+    if (yMin < 0 && yMax > 0) {
+      const [, y0] = toPx(0, 0);
+      polyCtx.beginPath(); polyCtx.moveTo(0, y0); polyCtx.lineTo(w, y0); polyCtx.stroke();
+    }
+    if (xMin < 0 && xMax > 0) {
+      const [x0] = toPx(0, 0);
+      polyCtx.beginPath(); polyCtx.moveTo(x0, 0); polyCtx.lineTo(x0, h); polyCtx.stroke();
+    }
+
+    if (a !== 0) {
+      const [hx] = toPx(hV, 0);
+      polyCtx.save();
+      polyCtx.setLineDash([3, 4]);
+      polyCtx.strokeStyle = 'rgba(124,58,237,0.45)';
+      polyCtx.beginPath(); polyCtx.moveTo(hx, 0); polyCtx.lineTo(hx, h); polyCtx.stroke();
+      polyCtx.restore();
+    }
+
+    polyCtx.beginPath();
+    polyCtx.strokeStyle = '#2563EB';
+    polyCtx.lineWidth = 2.5;
+    for (let i = 0; i <= SAMPLES; i++) {
+      const x = xMin + ((xMax - xMin) * i) / SAMPLES;
+      const [px, py] = toPx(x, f(x));
+      i === 0 ? polyCtx.moveTo(px, py) : polyCtx.lineTo(px, py);
+    }
+    polyCtx.stroke();
+
+    polyCtx.fillStyle = '#EF4444';
+    roots.forEach((r) => {
+      const [px, py] = toPx(r, 0);
+      polyCtx.beginPath(); polyCtx.arc(px, py, 4, 0, Math.PI * 2); polyCtx.fill();
+    });
+
+    if (a !== 0) {
+      const [px, py] = toPx(hV, kV);
+      polyCtx.fillStyle = '#7C3AED';
+      polyCtx.beginPath(); polyCtx.arc(px, py, 4.5, 0, Math.PI * 2); polyCtx.fill();
+    }
+
+    const [py0x, py0y] = toPx(0, c);
+    if (py0x >= 0 && py0x <= w) {
+      polyCtx.fillStyle = '#16A34A';
+      polyCtx.beginPath(); polyCtx.arc(py0x, py0y, 4, 0, Math.PI * 2); polyCtx.fill();
+    }
+  }
+
+  let lastRepresented = null;
+
+  function representFromInput() {
+    if (!polyInputEl) return;
+    const parsed = parsePolynomial(polyInputEl.value);
+    if (parsed.error) {
+      polyErrorEl.textContent = parsed.error;
+      polyErrorEl.classList.add('is-visible');
+      polyResultEl.classList.remove('is-visible');
+      return;
+    }
+    polyErrorEl.classList.remove('is-visible');
+    const { a, b, c } = parsed;
+    lastRepresented = { a, b, c };
+    polyResultEl.classList.add('is-visible');
+    requestAnimationFrame(() => drawPolyGraph(a, b, c));
+    polyInfoEl.innerHTML = buildPolyInfo(a, b, c);
+
+    const isInt = Number.isInteger(a) && Number.isInteger(b) && Number.isInteger(c);
+    const total = Math.abs(a) + Math.abs(b) + Math.abs(c);
+    if (isInt && total > 0 && total <= 12) {
+      tiles.forEach((t) => t.el.remove());
+      tiles = [];
+      clearSelection();
+      if (a !== 0) for (let i = 0; i < Math.abs(a); i++) addTile('x2', Math.sign(a));
+      if (b !== 0) for (let i = 0; i < Math.abs(b); i++) addTile('x', Math.sign(b));
+      if (c !== 0) for (let i = 0; i < Math.abs(c); i++) addTile('1', Math.sign(c));
+      polyNoteEl.textContent = 'También se representó con fichas de álgebra en la mesa de arriba.';
+    } else if (!isInt) {
+      polyNoteEl.textContent = 'Los coeficientes no son enteros, así que no se muestran fichas — solo la gráfica.';
+    } else if (total > 12) {
+      polyNoteEl.textContent = 'Los coeficientes son muy grandes para mostrarlos con fichas — solo se muestra la gráfica.';
+    } else {
+      polyNoteEl.textContent = '';
+    }
+  }
+
+  if (polyBtn) polyBtn.addEventListener('click', representFromInput);
+  if (polyInputEl) polyInputEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') representFromInput(); });
+  window.addEventListener('resize', () => {
+    if (lastRepresented && polyResultEl && polyResultEl.classList.contains('is-visible')) {
+      drawPolyGraph(lastRepresented.a, lastRepresented.b, lastRepresented.c);
+    }
+  });
+}
+
+/* ---------------------------------------------------------
+   Laboratorio — graficador de f(x) = A·sen(B(x − C)) + D
+--------------------------------------------------------- */
+function initFunctionPlot() {
+  const canvas = document.getElementById('functionPlot');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  const sliderA = document.getElementById('sliderA');
+  const sliderB = document.getElementById('sliderB');
+  const sliderC = document.getElementById('sliderC');
+  const sliderD = document.getElementById('sliderD');
+  const coefA = document.getElementById('coefA');
+  const coefB = document.getElementById('coefB');
+  const coefC = document.getElementById('coefC');
+  const coefD = document.getElementById('coefD');
+  const readout = document.getElementById('functionReadout');
+  const zoomInBtn = document.getElementById('zoomIn');
+  const zoomOutBtn = document.getElementById('zoomOut');
+  const zoomResetBtn = document.getElementById('zoomReset');
+
+  // Viewport tipo GeoGebra: centro del plano (cx, cy) en unidades,
+  // y escala en píxeles por unidad. El pan/zoom solo tocan esto,
+  // nunca las dimensiones del canvas.
+  const DEFAULT_SCALE = 42;
+  const MIN_SCALE = 12;
+  const MAX_SCALE = 160;
+  const view = { cx: 0, cy: 0, scale: DEFAULT_SCALE };
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = canvas.clientWidth * dpr;
+    canvas.height = canvas.clientHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }
+
+  const toPx = (x, y) => {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    return [
+      w / 2 + (x - view.cx) * view.scale,
+      h / 2 - (y - view.cy) * view.scale,
+    ];
+  };
+  const toWorld = (px, py) => {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    return [
+      (px - w / 2) / view.scale + view.cx,
+      (h / 2 - py) / view.scale + view.cy,
+    ];
+  };
+
+  // Escoge un paso "bonito" (1, 2, 5, 10, 20, 50…) para que las
+  // líneas mayores queden separadas ~64px sin importar el zoom.
+  function niceStep(targetPx) {
+    const rawStep = targetPx / view.scale;
+    const mag = Math.pow(10, Math.floor(Math.log10(rawStep)));
+    const norm = rawStep / mag;
+    let niceNorm = norm < 1.5 ? 1 : norm < 3.5 ? 2 : norm < 7.5 ? 5 : 10;
+    return niceNorm * mag;
+  }
+
+  function formatTick(v, step) {
+    const decimals = step < 1 ? (step < 0.2 ? 2 : 1) : 0;
+    return Number(v.toFixed(decimals)).toString();
+  }
+
+  function draw() {
+    const A = parseFloat(sliderA.value);
+    const B = parseFloat(sliderB.value);
+    const C = parseFloat(sliderC.value);
+    const D = parseFloat(sliderD.value);
+    coefA.textContent = A;
+    coefB.textContent = B;
+    coefC.textContent = C;
+    coefD.textContent = D;
+
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    ctx.clearRect(0, 0, w, h);
+
+    const step = niceStep(64);
+    const minorStep = step / 4;
+    const [xMin] = toWorld(0, 0);
+    const [xMax] = toWorld(w, 0);
+    const [, yMax] = toWorld(0, 0);
+    const [, yMin] = toWorld(0, h);
+
+    // cuadrícula menor
+    ctx.strokeStyle = '#EEF1F5';
+    ctx.lineWidth = 1;
+    for (let gx = Math.floor(xMin / minorStep) * minorStep; gx <= xMax; gx += minorStep) {
+      const [px] = toPx(gx, 0);
+      ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, h); ctx.stroke();
+    }
+    for (let gy = Math.floor(yMin / minorStep) * minorStep; gy <= yMax; gy += minorStep) {
+      const [, py] = toPx(0, gy);
+      ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(w, py); ctx.stroke();
+    }
+
+    // cuadrícula mayor + números en los ejes
+    ctx.strokeStyle = '#DCE1E8';
+    ctx.lineWidth = 1;
+    ctx.fillStyle = '#64748B';
+    ctx.font = '11px Manrope, sans-serif';
+    const [, xAxisPy] = toPx(0, 0);
+    const [yAxisPx] = toPx(0, 0);
+    const xAxisOnScreen = xAxisPy > 0 && xAxisPy < h;
+    const yAxisOnScreen = yAxisPx > 0 && yAxisPx < w;
+
+    for (let gx = Math.ceil(xMin / step) * step; gx <= xMax; gx += step) {
+      const [px] = toPx(gx, 0);
+      ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, h); ctx.stroke();
+      if (Math.abs(gx) > step / 1000) {
+        ctx.textAlign = 'center';
+        ctx.fillText(formatTick(gx, step), px, xAxisOnScreen ? xAxisPy + 14 : h - 6);
+      }
+    }
+    for (let gy = Math.ceil(yMin / step) * step; gy <= yMax; gy += step) {
+      const [, py] = toPx(0, gy);
+      ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(w, py); ctx.stroke();
+      if (Math.abs(gy) > step / 1000) {
+        ctx.textAlign = yAxisOnScreen ? 'left' : 'left';
+        ctx.fillText(formatTick(gy, step), (yAxisOnScreen ? yAxisPx : 4) + 6, py - 4);
+      }
+    }
+
+    // ejes con flechas, estilo GeoGebra
+    ctx.strokeStyle = '#334155';
+    ctx.fillStyle = '#334155';
+    ctx.lineWidth = 1.6;
+    const axisX = xAxisOnScreen ? xAxisPy : h - 1;
+    const axisY = yAxisOnScreen ? yAxisPx : 1;
+    ctx.beginPath(); ctx.moveTo(0, axisX); ctx.lineTo(w, axisX); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(axisY, 0); ctx.lineTo(axisY, h); ctx.stroke();
+    drawArrow(w - 1, axisX, 0);
+    drawArrow(axisY, 1, -90);
+    ctx.font = '600 12px Manrope, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('x', w - 8, axisX - 8);
+    ctx.textAlign = 'left';
+    ctx.fillText('y', axisY + 8, 12);
+    ctx.textAlign = 'left';
+    ctx.fillText('0', axisY + 6, axisX + 14);
+
+    // líneas guía de amplitud (D ± A)
+    ctx.strokeStyle = '#FDBA74';
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([5, 5]);
+    [D + A, D - A].forEach((yLevel) => {
+      const [, py] = toPx(0, yLevel);
+      if (py >= 0 && py <= h) {
+        ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(w, py); ctx.stroke();
+      }
+    });
+    ctx.setLineDash([]);
+
+    // curva seno
+    ctx.beginPath();
+    ctx.strokeStyle = '#2563EB';
+    ctx.lineWidth = 3;
+    let started = false;
+    for (let px = 0; px <= w; px++) {
+      const [x] = toWorld(px, 0);
+      const y = A * Math.sin(B * (x - C)) + D;
+      const [, py] = toPx(x, y);
+      if (py < -50 || py > h + 50) { started = false; continue; }
+      if (!started) { ctx.moveTo(px, py); started = true; }
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    // marca el punto de referencia de fase en (C, D)
+    const [pcx, pcy] = toPx(C, D);
+    if (pcx >= 0 && pcx <= w && pcy >= 0 && pcy <= h) {
+      ctx.beginPath();
+      ctx.fillStyle = '#16A34A';
+      ctx.arc(pcx, pcy, 5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    const period = B !== 0 ? (2 * Math.PI / Math.abs(B)).toFixed(2) : '∞';
+    readout.textContent = `Amplitud: ${A} · periodo: ${period} · rango de valores: [${(D - A).toFixed(1)}, ${(D + A).toFixed(1)}] · el punto verde marca el corrimiento de fase en (${C}, ${D}).`;
+  }
+
+  function drawArrow(x, y, angleDeg) {
+    const size = 7;
+    const angle = (angleDeg * Math.PI) / 180;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(-size * 1.6, -size / 1.6);
+    ctx.lineTo(-size * 1.6, size / 1.6);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function zoomAt(px, py, factor) {
+    const [wx, wy] = toWorld(px, py);
+    view.scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, view.scale * factor));
+    const [wx2, wy2] = toWorld(px, py);
+    view.cx += wx - wx2;
+    view.cy += wy - wy2;
+    draw();
+  }
+
+  // Zoom con rueda del mouse, centrado en el cursor
+  canvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    zoomAt(e.clientX - rect.left, e.clientY - rect.top, e.deltaY < 0 ? 1.12 : 1 / 1.12);
+  }, { passive: false });
+
+  // Pan y pinch-zoom vía Pointer Events (funciona con mouse y con dedos)
+  const pointers = new Map();
+  let dragLast = null;
+  let pinchStartDist = null;
+  let pinchStartScale = null;
+
+  function pointerDistance() {
+    const pts = [...pointers.values()];
+    return Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+  }
+  function pointerMidpoint() {
+    const pts = [...pointers.values()];
+    return { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+  }
+
+  canvas.addEventListener('pointerdown', (e) => {
+    canvas.setPointerCapture(e.pointerId);
+    const rect = canvas.getBoundingClientRect();
+    pointers.set(e.pointerId, { x: e.clientX - rect.left, y: e.clientY - rect.top });
+    if (pointers.size === 1) {
+      dragLast = [...pointers.values()][0];
+    } else if (pointers.size === 2) {
+      pinchStartDist = pointerDistance();
+      pinchStartScale = view.scale;
+    }
+  });
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (!pointers.has(e.pointerId)) return;
+    const rect = canvas.getBoundingClientRect();
+    pointers.set(e.pointerId, { x: e.clientX - rect.left, y: e.clientY - rect.top });
+
+    if (pointers.size === 2 && pinchStartDist) {
+      const dist = pointerDistance();
+      const mid = pointerMidpoint();
+      const [wx, wy] = toWorld(mid.x, mid.y);
+      view.scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, pinchStartScale * (dist / pinchStartDist)));
+      const [wx2, wy2] = toWorld(mid.x, mid.y);
+      view.cx += wx - wx2;
+      view.cy += wy - wy2;
+      draw();
+    } else if (pointers.size === 1 && dragLast) {
+      const p = [...pointers.values()][0];
+      const dx = p.x - dragLast.x;
+      const dy = p.y - dragLast.y;
+      view.cx -= dx / view.scale;
+      view.cy += dy / view.scale;
+      dragLast = p;
+      draw();
+    }
+  });
+
+  function endPointer(e) {
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2) { pinchStartDist = null; }
+    dragLast = pointers.size === 1 ? [...pointers.values()][0] : null;
+  }
+  canvas.addEventListener('pointerup', endPointer);
+  canvas.addEventListener('pointercancel', endPointer);
+  canvas.addEventListener('pointerleave', endPointer);
+
+  zoomInBtn?.addEventListener('click', () => zoomAt(canvas.clientWidth / 2, canvas.clientHeight / 2, 1.25));
+  zoomOutBtn?.addEventListener('click', () => zoomAt(canvas.clientWidth / 2, canvas.clientHeight / 2, 1 / 1.25));
+  zoomResetBtn?.addEventListener('click', () => {
+    view.cx = 0; view.cy = 0; view.scale = DEFAULT_SCALE;
+    draw();
+  });
+
+  [sliderA, sliderB, sliderC, sliderD].forEach((s) => s.addEventListener('input', draw));
+  window.addEventListener('resize', resize);
+  resize();
+}
+
+/* ---------------------------------------------------------
+   Laboratorio — mapa conceptual clicable
+--------------------------------------------------------- */
+function initMindMap() {
+  const svg = document.getElementById('mindMap');
+  const readout = document.getElementById('mindMapReadout');
+  if (!svg) return;
+
+  const nodes = [
+    { id: 'centro', label: 'Matemáticas', x: 320, y: 210, r: 34, color: '#0F172A',
+      desc: 'El punto de encuentro de las seis áreas — cada una aporta un lenguaje distinto para resolver problemas.' },
+    { id: 'algebra', label: 'Álgebra', x: 470, y: 210, color: '#7C3AED',
+      desc: 'Generaliza la aritmética con símbolos y ecuaciones: variables, expresiones, funciones y sistemas.' },
+    { id: 'calculo', label: 'Cálculo', x: 395, y: 80, color: '#EF4444',
+      desc: 'Estudia el cambio y la acumulación — límites, derivadas e integrales, apoyado en álgebra y trigonometría.' },
+    { id: 'trigonometria', label: 'Trigonometría', x: 245, y: 80, color: '#F97316',
+      desc: 'Relaciones entre ángulos y lados de un triángulo — extiende la geometría hacia las funciones periódicas.' },
+    { id: 'geometria', label: 'Geometría', x: 170, y: 210, color: '#16A34A',
+      desc: 'Formas, medidas y transformaciones en el plano y el espacio: área, volumen, semejanza y simetría.' },
+    { id: 'estadistica', label: 'Estadística', x: 245, y: 340, color: '#0891B2',
+      desc: 'Recolecta, organiza e interpreta datos para describir fenómenos y tomar decisiones informadas.' },
+    { id: 'aritmetica', label: 'Aritmética', x: 395, y: 340, color: '#2563EB',
+      desc: 'Números, operaciones y proporcionalidad — la base sobre la que se construyen las demás áreas.' },
+  ];
+
+  const edges = [
+    ['centro', 'algebra'], ['centro', 'calculo'], ['centro', 'trigonometria'],
+    ['centro', 'geometria'], ['centro', 'estadistica'], ['centro', 'aritmetica'],
+    ['aritmetica', 'algebra'], ['algebra', 'calculo'], ['calculo', 'trigonometria'],
+    ['trigonometria', 'geometria'], ['geometria', 'estadistica'], ['estadistica', 'aritmetica'],
+  ];
+
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const edgeEls = [];
+
+  edges.forEach(([fromId, toId]) => {
+    const from = nodes.find((n) => n.id === fromId);
+    const to = nodes.find((n) => n.id === toId);
+    const line = document.createElementNS(svgNS, 'line');
+    line.setAttribute('x1', from.x); line.setAttribute('y1', from.y);
+    line.setAttribute('x2', to.x); line.setAttribute('y2', to.y);
+    line.setAttribute('stroke', '#cbd5e1');
+    line.setAttribute('stroke-width', '2');
+    line.classList.add('map-edge');
+    line.dataset.from = fromId;
+    line.dataset.to = toId;
+    svg.appendChild(line);
+    edgeEls.push(line);
+  });
+
+  // partículas que fluyen por las conexiones, dando sensación de flujo continuo
+  const particles = [];
+  if (!prefersReducedMotion) {
+    edges.forEach(([fromId, toId], i) => {
+      const from = nodes.find((n) => n.id === fromId);
+      const to = nodes.find((n) => n.id === toId);
+      const dot = document.createElementNS(svgNS, 'circle');
+      dot.setAttribute('r', '3');
+      dot.setAttribute('fill', from.color);
+      dot.classList.add('map-particle');
+      svg.appendChild(dot);
+      particles.push({ el: dot, from, to, offset: (i % 4) / 4 });
+    });
+
+    const period = 3200;
+    function animateParticles(now) {
+      particles.forEach((p) => {
+        const t = ((now / period + p.offset) % 1);
+        const x = p.from.x + (p.to.x - p.from.x) * t;
+        const y = p.from.y + (p.to.y - p.from.y) * t;
+        p.el.setAttribute('cx', x.toFixed(1));
+        p.el.setAttribute('cy', y.toFixed(1));
+        p.el.setAttribute('opacity', (0.35 + 0.5 * Math.sin(t * Math.PI)).toFixed(2));
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    requestAnimationFrame(animateParticles);
+  }
+
+  nodes.forEach((n) => {
+    const g = document.createElementNS(svgNS, 'g');
+    g.classList.add('map-node');
+    g.dataset.id = n.id;
+
+    const circle = document.createElementNS(svgNS, 'circle');
+    const radius = n.r || 30;
+    circle.setAttribute('cx', n.x); circle.setAttribute('cy', n.y);
+    circle.setAttribute('r', radius);
+    circle.setAttribute('fill', n.color);
+    circle.setAttribute('fill-opacity', n.id === 'centro' ? '0.85' : '0.14');
+    circle.setAttribute('stroke', n.color);
+    circle.setAttribute('stroke-width', '2');
+    g.appendChild(circle);
+
+    const text = document.createElementNS(svgNS, 'text');
+    text.setAttribute('x', n.x);
+    text.setAttribute('y', n.y + radius + 18);
+    text.setAttribute('text-anchor', 'middle');
+    text.setAttribute('font-size', '12');
+    text.setAttribute('font-family', 'Manrope, sans-serif');
+    text.setAttribute('font-weight', '600');
+    text.setAttribute('fill', '#334155');
+    text.textContent = n.label;
+    g.appendChild(text);
+
+    g.addEventListener('click', () => {
+      nodes.forEach((other) => {
+        const c = svg.querySelector(`g[data-id="${other.id}"] circle`);
+        c.setAttribute('fill-opacity', other.id === n.id ? '0.85' : '0.14');
+      });
+      edgeEls.forEach((edge) => {
+        const connected = edge.dataset.from === n.id || edge.dataset.to === n.id;
+        edge.setAttribute('stroke', connected ? n.color : '#cbd5e1');
+        edge.setAttribute('stroke-width', connected ? '3' : '2');
+      });
+      readout.textContent = `${n.label}: ${n.desc}`;
+    });
+
+    svg.appendChild(g);
+  });
+}
+
+/* ---------------------------------------------------------
+   Banda ambiental: varias curvas seno a la deriva, en movimiento continuo
+--------------------------------------------------------- */
+function initMotionCanvas() {
+  const canvas = document.getElementById('motionCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  const waves = [
+    { amp: 34, freq: 0.012, speed: 0.00035, color: 'rgba(37, 99, 235, 0.55)', baseY: 0.42, width: 2.4 },
+    { amp: 22, freq: 0.02, speed: -0.0005, color: 'rgba(124, 58, 237, 0.5)', baseY: 0.58, width: 2 },
+    { amp: 46, freq: 0.008, speed: 0.00022, color: 'rgba(249, 115, 22, 0.4)', baseY: 0.5, width: 2 },
+  ];
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = canvas.clientWidth * dpr;
+    canvas.height = canvas.clientHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function drawFrame(t) {
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    ctx.clearRect(0, 0, w, h);
+
+    waves.forEach((wave) => {
+      ctx.beginPath();
+      ctx.strokeStyle = wave.color;
+      ctx.lineWidth = wave.width;
+      for (let px = 0; px <= w; px += 4) {
+        const y = wave.baseY * h + Math.sin(px * wave.freq + t * wave.speed) * wave.amp;
+        if (px === 0) ctx.moveTo(px, y);
+        else ctx.lineTo(px, y);
+      }
+      ctx.stroke();
+    });
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+
+  if (prefersReducedMotion) {
+    drawFrame(0);
+    return;
+  }
+
+  function loop(t) {
+    drawFrame(t);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+}
+
+/* ---------------------------------------------------------
+   Animación 3D — cáscara esférica que se transforma en el área
+   lateral de un cilindro (mismo radio y altura) y regresa,
+   al estilo del teorema de Arquímedes (inspirado en la
+   visualización de Grant Sanderson / 3blue1brown).
+--------------------------------------------------------- */
+function initArchimedesDemo() {
+  const canvas = document.getElementById('archimedesCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  const N_LAT = 12;    // bandas de altura (de polo a polo)
+  const N_LON = 24;    // sectores de longitud (alrededor)
+  const R = 1;          // radio de la esfera = radio del cilindro
+  const FOCAL = 6 * R; // distancia de cámara para la pseudo-perspectiva (más alto = menos distorsión, esfera más redonda)
+  const BLUE = [37, 99, 235];    // esfera — azul de marca
+  const ORANGE = [249, 115, 22]; // cilindro — naranja de marca
+
+  // inclinación fija de cámara: mira el cuerpo ligeramente desde arriba para
+  // que se vea inclinado hacia la pantalla, como en la referencia (se
+  // aprecia el aro superior del cilindro y el "polo" de la esfera)
+  const TILT = -0.4; // ~23°
+  const cosT = Math.cos(TILT), sinT = Math.sin(TILT);
+
+  // parámetro de altura uniforme, de -R a R (mismo rango en esfera y cilindro:
+  // cada pieza "aterriza" a su misma altura, como en la demostración de Arquímedes)
+  const vSteps = [];
+  for (let i = 0; i < N_LAT; i++) vSteps.push(-R + (2 * R * i) / (N_LAT - 1));
+  const uSteps = [];
+  for (let j = 0; j <= N_LON; j++) uSteps.push((2 * Math.PI * j) / N_LON);
+
+  function radiusAt(height, t) {
+    const rSphere = Math.sqrt(Math.max(0, R * R - height * height));
+    return rSphere + t * (R - rSphere);
+  }
+
+  function project(x, y, z, w, h) {
+    const persp = FOCAL / (FOCAL + z);
+    const scale = Math.min(w, h) * 0.32;
+    return {
+      x: w / 2 + x * scale * persp,
+      y: h / 2 - y * scale * persp,
+      depth: z,
+    };
+  }
+
+  function lerpColor(t) {
+    const k = Math.max(0, Math.min(1, t));
+    const r = Math.round(BLUE[0] + (ORANGE[0] - BLUE[0]) * k);
+    const g = Math.round(BLUE[1] + (ORANGE[1] - BLUE[1]) * k);
+    const b = Math.round(BLUE[2] + (ORANGE[2] - BLUE[2]) * k);
+    return `${r}, ${g}, ${b}`;
+  }
+
+  function mapRange(v, inMin, inMax, outMin, outMax) {
+    const t = Math.max(0, Math.min(1, (v - inMin) / (inMax - inMin)));
+    return outMin + t * (outMax - outMin);
+  }
+
+  function roundRectPath(x, y, w, h, r) {
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  // cada pieza tiene su propio "orden de despegue": la distancia angular de
+  // su centro (sobre la esfera) a un punto fijo de arranque — así el
+  // cascarón se rompe desde un punto y la rotura se extiende hacia afuera,
+  // igual que en la demostración, en vez de moverse todo en bloque
+  const startY = 0.5 * R, startU = 0.4;
+  const startR = Math.sqrt(Math.max(0, R * R - startY * startY));
+  const startVec = { x: (startR * Math.cos(startU)) / R, y: startY / R, z: (startR * Math.sin(startU)) / R };
+  const patchOrder = [];
+  for (let i = 0; i < N_LAT - 1; i++) {
+    const heightMid = (vSteps[i] + vSteps[i + 1]) / 2;
+    const rMid = Math.sqrt(Math.max(0, R * R - heightMid * heightMid));
+    const row = [];
+    for (let j = 0; j < N_LON; j++) {
+      const uMid = (uSteps[j] + uSteps[j + 1]) / 2;
+      const vec = { x: (rMid * Math.cos(uMid)) / R, y: heightMid / R, z: (rMid * Math.sin(uMid)) / R };
+      const dot = Math.max(-1, Math.min(1, vec.x * startVec.x + vec.y * startVec.y + vec.z * startVec.z));
+      row.push(Math.acos(dot) / Math.PI); // 0 (arranca primero) .. 1 (arranca de último)
+    }
+    patchOrder.push(row);
+  }
+
+  const STAGGER = 0.6; // fracción del tramo reservada a la propagación de la rotura
+  function staggerProgress(leg, order) {
+    return Math.max(0, Math.min(1, (leg - order * STAGGER) / (1 - STAGGER)));
+  }
+
+  function ease(x) { return (1 - Math.cos(Math.max(0, Math.min(1, x)) * Math.PI)) / 2; }
+
+  // línea de tiempo: esfera (reposo) → cilindro (reposo) → esfera, con una
+  // breve pausa en cada extremo para que la forma se aprecie con claridad
+  const D = 3800;    // ms: duración de cada tramo (esfera↔cilindro)
+  const PAUSE = 550;  // ms: pausa en cada extremo
+  const CYCLE = 2 * (D + PAUSE);
+
+  function legAt(elapsed) {
+    const pos = elapsed % CYCLE;
+    if (pos < D) return ease(pos / D);
+    if (pos < D + PAUSE) return 1;
+    if (pos < D + PAUSE + D) return 1 - ease((pos - D - PAUSE) / D);
+    return 0;
+  }
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = canvas.clientWidth * dpr;
+    canvas.height = canvas.clientHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawFrame(prefersReducedMotion ? D + PAUSE / 2 : 0); // fijo en pleno cilindro: se ve la fórmula y el resultado
+  }
+
+  function drawFrame(elapsed) {
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    ctx.clearRect(0, 0, w, h);
+    if (!w || !h) return;
+
+    const leg = legAt(elapsed);
+
+    // el cilindro-guía y las piezas que vuelan comparten un único ángulo de
+    // rotación, para que ambos cuerpos se perciban siempre en la misma
+    // perspectiva, como un solo objeto visto desde el mismo punto de vista
+    const angle = elapsed / 4200;
+    const cosG = Math.cos(angle), sinG = Math.sin(angle);
+    const cosS = cosG, sinS = sinG;
+
+    function rotateProject(x0, z0, height, cosA, sinA) {
+      const x = x0 * cosA - z0 * sinA;
+      const zRot = x0 * sinA + z0 * cosA;
+      // inclina el cuerpo hacia la pantalla mezclando altura y profundidad
+      const yTilt = height * cosT - zRot * sinT;
+      const zTilt = height * sinT + zRot * cosT;
+      return project(x, yTilt, zTilt, w, h);
+    }
+
+    const maxDepth = R * 1.35;
+
+    // silueta fija del cilindro que circunscribe la esfera: referencia
+    // siempre visible, con su propio giro independiente
+    const topRing = uSteps.map((u) => rotateProject(R * Math.cos(u), R * Math.sin(u), R, cosG, sinG));
+    const bottomRing = uSteps.map((u) => rotateProject(R * Math.cos(u), R * Math.sin(u), -R, cosG, sinG));
+    [topRing, bottomRing].forEach((ring) => {
+      ctx.beginPath();
+      ring.forEach((p, j) => (j === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+      ctx.closePath();
+      ctx.setLineDash([3, 4]);
+      ctx.strokeStyle = 'rgba(15, 23, 42, 0.22)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.setLineDash([]);
+    });
+    const GUIDE_LINES = 8;
+    for (let g = 0; g < GUIDE_LINES; g++) {
+      const u = (2 * Math.PI * g) / GUIDE_LINES;
+      const top = rotateProject(R * Math.cos(u), R * Math.sin(u), R, cosG, sinG);
+      const bottom = rotateProject(R * Math.cos(u), R * Math.sin(u), -R, cosG, sinG);
+      ctx.beginPath();
+      ctx.setLineDash([3, 4]);
+      ctx.moveTo(top.x, top.y);
+      ctx.lineTo(bottom.x, bottom.y);
+      ctx.strokeStyle = 'rgba(15, 23, 42, 0.16)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // cada pieza del cascarón se calcula por separado — con su propio avance
+    // (tp), color, "vuelo" (bulto hacia afuera a mitad de camino) y una
+    // pequeña separación de sus vecinas mientras está en tránsito — para que
+    // se vea como piezas pequeñas que se desprenden y vuelan, no como una
+    // superficie que simplemente cambia de tamaño
+    const patches = [];
+    for (let i = 0; i < N_LAT - 1; i++) {
+      const h0 = vSteps[i], h1 = vSteps[i + 1];
+      for (let j = 0; j < N_LON; j++) {
+        const u0 = uSteps[j], u1 = uSteps[j + 1];
+        const tp = staggerProgress(leg, patchOrder[i][j]);
+        const bulge = R * 0.1 * Math.sin(tp * Math.PI);
+        const inset = 1 - 0.22 * Math.sin(tp * Math.PI);
+
+        const corners = [
+          [u0, h0], [u1, h0], [u1, h1], [u0, h1],
+        ].map(([u, height]) => {
+          const radius = radiusAt(height, tp) + bulge;
+          return { x0: radius * Math.cos(u), z0: radius * Math.sin(u), height };
+        });
+        const centroid = corners.reduce(
+          (acc, c) => ({ x0: acc.x0 + c.x0 / 4, z0: acc.z0 + c.z0 / 4, height: acc.height + c.height / 4 }),
+          { x0: 0, z0: 0, height: 0 }
+        );
+        const projected = corners.map((c) => {
+          const x0 = centroid.x0 + (c.x0 - centroid.x0) * inset;
+          const z0 = centroid.z0 + (c.z0 - centroid.z0) * inset;
+          const height = centroid.height + (c.height - centroid.height) * inset;
+          return rotateProject(x0, z0, height, cosS, sinS);
+        });
+        const avgDepth = projected.reduce((s, p) => s + p.depth, 0) / projected.length;
+        patches.push({ pts: projected, avgDepth, rgb: lerpColor(tp) });
+      }
+    }
+    patches.sort((a, b) => b.avgDepth - a.avgDepth); // más lejos primero (algoritmo del pintor)
+
+    patches.forEach((patch) => {
+      const alpha = mapRange(patch.avgDepth, -maxDepth, maxDepth, 0.92, 0.15);
+      ctx.beginPath();
+      patch.pts.forEach((p, j) => (j === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+      ctx.closePath();
+      ctx.fillStyle = `rgba(${patch.rgb}, ${alpha.toFixed(2)})`;
+      ctx.fill();
+      ctx.strokeStyle = `rgba(255, 255, 255, ${(alpha * 0.6).toFixed(2)})`;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    });
+
+    // franja con la fórmula final, al estilo del remate del video: aparece
+    // solo cuando el cascarón ya terminó de aterrizar sobre el cilindro
+    const badgeAlpha = mapRange(leg, 0.72, 1, 0, 1);
+    if (badgeAlpha > 0.02) {
+      const text = 'A = 4πr²';
+      const fontSize = Math.round(Math.max(14, Math.min(22, w * 0.075)));
+      ctx.font = `800 ${fontSize}px Manrope, sans-serif`;
+      const textW = ctx.measureText(text).width;
+      const padX = fontSize * 0.9, padY = fontSize * 0.55;
+      const pillW = textW + padX * 2;
+      const pillH = fontSize + padY * 2;
+      const cx = w / 2, cy = h * 0.88;
+
+      ctx.beginPath();
+      roundRectPath(cx - pillW / 2, cy - pillH / 2, pillW, pillH, pillH / 2);
+      ctx.fillStyle = `rgba(${ORANGE.join(', ')}, ${badgeAlpha.toFixed(2)})`;
+      ctx.fill();
+
+      ctx.fillStyle = `rgba(255, 255, 255, ${badgeAlpha.toFixed(2)})`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, cx, cy + 1);
+      ctx.textBaseline = 'alphabetic';
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+
+  if (prefersReducedMotion) return; // ya se dibujó un cuadro fijo en resize()
+
+  function loop(ts) {
+    drawFrame(ts);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+}
+
+/* ---------------------------------------------------------
+   Videos — autoplay en bucle solo mientras están en pantalla
+   (el archivo se carga cuando el video entra al viewport)
+--------------------------------------------------------- */
+function initVideoCards() {
+  const videos = document.querySelectorAll('.video-media video.auto-video');
+  if (!videos.length) return;
+
+  if (prefersReducedMotion) {
+    videos.forEach((video) => {
+      video.controls = true;
+      video.src = video.dataset.src;
+    });
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const video = entry.target;
+        if (entry.isIntersecting) {
+          if (!video.src && video.dataset.src) video.src = video.dataset.src;
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      });
+    }, { threshold: 0.4 });
+    videos.forEach((video) => io.observe(video));
+  }
+
+  document.querySelectorAll('.video-mute-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const video = btn.closest('.video-media').querySelector('video');
+      if (!video) return;
+      video.muted = !video.muted;
+      btn.setAttribute('aria-pressed', String(!video.muted));
+      btn.setAttribute('aria-label', video.muted ? 'Activar sonido' : 'Silenciar');
+      btn.classList.toggle('is-unmuted', !video.muted);
+    });
+  });
+}
+
+/* ---------------------------------------------------------
+   Navegación móvil — overlay a pantalla completa
+--------------------------------------------------------- */
+function initMobileNav() {
+  const toggle = document.getElementById('navToggle');
+  const close = document.getElementById('navClose');
+  const overlay = document.getElementById('mobileNav');
+  if (!toggle || !overlay) return;
+
+  function open() {
+    overlay.classList.add('is-open');
+    overlay.setAttribute('aria-hidden', 'false');
+    toggle.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('nav-open');
+  }
+  function shut() {
+    overlay.classList.remove('is-open');
+    overlay.setAttribute('aria-hidden', 'true');
+    toggle.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('nav-open');
+  }
+
+  toggle.addEventListener('click', () => {
+    overlay.classList.contains('is-open') ? shut() : open();
+  });
+  close?.addEventListener('click', shut);
+  overlay.querySelectorAll('a').forEach((a) => a.addEventListener('click', shut));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && overlay.classList.contains('is-open')) shut();
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 980 && overlay.classList.contains('is-open')) shut();
+  });
+}
+
+/* ---------------------------------------------------------
+   Hero — muestra poblacional: figuras que se agrupan en un
+   diagrama de barras y luego vuelven a dispersarse, en bucle
+--------------------------------------------------------- */
+function initStatDemo() {
+  const canvas = document.getElementById('statCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  // 4 categorías con la misma proporción que tenía el diagrama de barras
+  // original (42% / 70% / 90% / 58%), ahora representadas como el conteo
+  // de "personas" de una muestra poblacional
+  const GROUPS = [
+    { rgb: [37, 99, 235], n: 5 },
+    { rgb: [124, 58, 237], n: 8 },
+    { rgb: [22, 163, 74], n: 10 },
+    { rgb: [249, 115, 22], n: 6 },
+  ];
+
+  // pseudo-aleatorio determinista: misma disposición dispersa en cada carga
+  function rand(seed) {
+    const x = Math.sin(seed * 12.9898) * 43758.5453;
+    return x - Math.floor(x);
+  }
+
+  const dots = [];
+  let seed = 1;
+  GROUPS.forEach((g, gi) => {
+    for (let i = 0; i < g.n; i++) {
+      dots.push({
+        group: gi,
+        rgb: g.rgb,
+        indexInGroup: i,
+        scatterRx: rand(seed++),
+        scatterRy: rand(seed++),
+        order: rand(seed++), // desfase individual de la animación
+      });
+    }
+  });
+
+  const STAGGER = 0.55;
+  function localProgress(leg, order) {
+    return Math.max(0, Math.min(1, (leg - order * STAGGER) / (1 - STAGGER)));
+  }
+  function ease(x) { return (1 - Math.cos(Math.max(0, Math.min(1, x)) * Math.PI)) / 2; }
+
+  const D = 2600, PAUSE = 1000, CYCLE = 2 * (D + PAUSE);
+  function legAt(elapsed) {
+    const pos = elapsed % CYCLE;
+    if (pos < D) return ease(pos / D);
+    if (pos < D + PAUSE) return 1;
+    if (pos < D + PAUSE + D) return 1 - ease((pos - D - PAUSE) / D);
+    return 0;
+  }
+
+  function roundRectFill(rx, ry, rw, rh, rr) {
+    const r = Math.max(0, Math.min(rr, rw / 2, rh / 2));
+    ctx.beginPath();
+    ctx.moveTo(rx + r, ry);
+    ctx.arcTo(rx + rw, ry, rx + rw, ry + rh, r);
+    ctx.arcTo(rx + rw, ry + rh, rx, ry + rh, r);
+    ctx.arcTo(rx, ry + rh, rx, ry, r);
+    ctx.arcTo(rx, ry, rx + rw, ry, r);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = canvas.clientWidth * dpr;
+    canvas.height = canvas.clientHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawFrame(prefersReducedMotion ? D + PAUSE / 2 : 0); // fijo en pleno diagrama de barras
+  }
+
+  function drawFrame(elapsed) {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    ctx.clearRect(0, 0, w, h);
+    if (!w || !h) return;
+
+    const leg = legAt(elapsed);
+    const padX = 6, padTop = 8, padBottom = 2;
+    const plotW = w - padX * 2, plotH = h - padTop - padBottom;
+    const nGroups = GROUPS.length;
+    const barGap = 5;
+    const barW = (plotW - barGap * (nGroups - 1)) / nGroups;
+    const maxCount = Math.max(...GROUPS.map((g) => g.n));
+    const personR = 1.9;
+
+    dots.forEach((d) => {
+      const tp = localProgress(leg, d.order);
+
+      // posición dispersa (población) — fija por punto
+      const sx = padX + d.scatterRx * plotW;
+      const sy = padTop + d.scatterRy * plotH;
+
+      // posición apilada dentro de su barra (diagrama de barras)
+      const bx = padX + d.group * (barW + barGap) + barW / 2;
+      const cellH = plotH / maxCount;
+      const by = padTop + plotH - (d.indexInGroup + 0.5) * cellH;
+
+      const x = sx + (bx - sx) * tp;
+      const y = sy + (by - sy) * tp;
+
+      // forma: de figura (cabeza + cuerpo) a segmento de barra — la cabeza
+      // se encoge hasta desaparecer mientras el cuerpo crece hasta ocupar
+      // el ancho y alto exactos del segmento de barra
+      const segW = barW * 0.82;
+      const segH = cellH * 0.82;
+      const headR = personR * (1 - tp);
+      const bodyW = personR * 1.7 * (1 - tp) + segW * tp;
+      const bodyH = personR * 2.3 * (1 - tp) + segH * tp;
+      const radius = Math.max(0.6, 2.2 * (1 - tp));
+
+      ctx.fillStyle = `rgba(${d.rgb.join(', ')}, ${0.6 + 0.4 * tp})`;
+      if (headR > 0.05) {
+        ctx.beginPath();
+        ctx.arc(x, y - bodyH / 2 - headR * 0.9, headR, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      roundRectFill(x - bodyW / 2, y - bodyH / 2, bodyW, bodyH, radius);
+    });
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  if (prefersReducedMotion) return;
+  function loop(ts) { drawFrame(ts); requestAnimationFrame(loop); }
+  requestAnimationFrame(loop);
+}
+
+</script>
+</body>
+</html>
